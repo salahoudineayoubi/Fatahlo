@@ -1,21 +1,11 @@
-import { Box, IconButton, Typography } from "@mui/material"
+import { Box, IconButton, Typography, TextField, Button, InputAdornment } from "@mui/material"
 import useTranslate from "@hooks/use_translate"
 import FacebookIcon from "@mui/icons-material/Facebook"
 import TwitterIcon from "@mui/icons-material/Twitter"
 import InstagramIcon from "@mui/icons-material/Instagram"
 import LinkedInIcon from "@mui/icons-material/LinkedIn"
-
-import VisaImg from "@assets/images/payments/visa.png"
-import BankTransfertImg from "@assets/images/payments/bank_transfer.png"
-import PaypalImg from "@assets/images/payments/paypal.png"
-import OrangeImg from "@assets/images/payments/orange_money.png"
-import MtnImg from "@assets/images/payments/mtn_mobile_money.png"
-import ApplePayImg from "@assets/images/payments/apple_pay.png"
-import GooglePayImg from "@assets/images/payments/google_pay.png"
-import MpesaImg from "@assets/images/payments/mpesa_money.png"
-import AirtelImg from "@assets/images/payments/airtel_money.png"
-import MooveImg from "@assets/images/payments/moov_money.png"
-import MasterImg from "@assets/images/payments/master.png"
+import YouTubeIcon from "@mui/icons-material/YouTube"
+import PinterestIcon from "@mui/icons-material/Pinterest"
 
 import {
   footerBoxSx,
@@ -36,129 +26,147 @@ export default function Footer() {
 
   return (
     <footer>
-      <Box sx={footerBoxSx}>
-        <Box sx={gridBoxSx}>
+      <Box sx={{ ...footerBoxSx, bgcolor: "#181818", color: "#fff", pt: 6, pb: 2 }}>
+        <Box
+          sx={{
+            maxWidth: 1400,
+            mx: "auto",
+            display: "grid",
+            gridTemplateColumns: { xs: "1fr", md: "1fr 1fr 1.2fr" },
+            gap: { xs: 4, md: 8 },
+            mb: 4,
+          }}
+        >
+          {/* SHOP BROOKSTONE.COM */}
           <Box>
-            <Typography sx={columnTitleSx}>
-              {translate("footer_shop") || "Shop"}
+            <Typography sx={{ ...columnTitleSx, color: "#fff", fontFamily: "serif", fontSize: 22, mb: 2 }}>
+          PemiMarket
             </Typography>
             <Box component="ul" sx={linkListSx}>
               {[
-                "footer_all_products",
-                "footer_new_arrivals",
-                "footer_featured",
-                "footer_sale"
-              ].map((key) => (
-                <li key={key}>
-                  <Box component="a" href="#" sx={linkItemSx}>
-                    {translate(key)}
+                { label: "Massage Chair Buyers Guide", href: "#" },
+                { label: "FAQ", href: "#" },
+                { label: "About Us", href: "#" },
+                { label: "Shipping Info", href: "#" },
+                { label: "Privacy Policy", href: "#" },
+                { label: "Prop 65", href: "#" },
+                { label: "Accessibility Statement", href: "#" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Box component="a" href={item.href} sx={{ ...linkItemSx, color: "#fff" }}>
+                    {item.label}
                   </Box>
                 </li>
               ))}
             </Box>
           </Box>
+          {/* CUSTOMER SERVICE */}
           <Box>
-            <Typography sx={columnTitleSx}>
-              {translate("footer_help") || "Help"}
+            <Typography sx={{ ...columnTitleSx, color: "#fff", fontFamily: "serif", fontSize: 22, mb: 2 }}>
+              CUSTOMER SERVICE
             </Typography>
             <Box component="ul" sx={linkListSx}>
               {[
-                "footer_faq",
-                "footer_shipping_returns",
-                "footer_contact_us",
-                "footer_track_order"
-              ].map((key) => (
-                <li key={key}>
-                  <Box component="a" href="#" sx={linkItemSx}>
-                    {translate(key)}
+                { label: "Corporate Gifting", href: "#" },
+                { label: "Contact Us", href: "#" },
+                { label: "Return Policy", href: "#" },
+                { label: "Order Tracking", href: "#" },
+                { label: "Product Manuals", href: "#" },
+                { label: "Your California Privacy Rights", href: "#" },
+                { label: "Accessibility Mode", href: "#" },
+              ].map((item) => (
+                <li key={item.label}>
+                  <Box component="a" href={item.href} sx={{ ...linkItemSx, color: "#fff" }}>
+                    {item.label}
                   </Box>
                 </li>
               ))}
             </Box>
           </Box>
+          {/* STAY IN THE LOOP */}
           <Box>
-            <Typography sx={columnTitleSx}>
-              {translate("footer_about") || "About"}
+            <Typography sx={{ ...columnTitleSx, color: "#fff", fontFamily: "serif", fontSize: 22, mb: 2, letterSpacing: 1 }}>
+              STAY IN THE LOOP
             </Typography>
-            <Box component="ul" sx={linkListSx}>
-              {[
-                { key: "footer_our_story", href: "/about-us" },
-                { key: "footer_sustainability", href: "#" },
-                { key: "footer_careers", href: "#" },
-                { key: "footer_press", href: "#" }
-              ].map(({ key, href }) => (
-                <li key={key}>
-                  <Box component="a" href={href} sx={linkItemSx}>
-                    {translate(key)}
-                  </Box>
-                </li>
-              ))}
-            </Box>
-          </Box>
-          <Box>
-            <Typography sx={columnTitleSx}>
-              {translate("footer_connect") || "Follow us"}
+            <Typography sx={{ mb: 2, fontSize: 15 }}>
+              Join our Mailing List today and be the first to know about deals and new arrivals!
             </Typography>
-            <Box sx={socialBoxSx}>
-              <IconButton component="a" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
-                <FacebookIcon />
-              </IconButton>
-              <IconButton component="a" href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter">
-                <TwitterIcon />
-              </IconButton>
-              <IconButton component="a" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
-                <InstagramIcon />
-              </IconButton>
-              <IconButton component="a" href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
-                <LinkedInIcon />
-              </IconButton>
-            </Box>
+            <TextField
+              label="Email Address"
+              variant="standard"
+              fullWidth
+              sx={{ mb: 2, input: { color: "#fff" }, label: { color: "#fff" } }}
+              InputLabelProps={{ style: { color: "#fff" } }}
+            />
+            <TextField
+              label="Phone Number"
+              variant="standard"
+              fullWidth
+              sx={{ mb: 2, input: { color: "#fff" }, label: { color: "#fff" } }}
+              InputProps={{
+                startAdornment: (
+                  <InputAdornment position="start">
+                    <img src="https://flagcdn.com/us.svg" alt="US" style={{ width: 20, marginRight: 4 }} />
+                  </InputAdornment>
+                ),
+              }}
+              InputLabelProps={{ style: { color: "#fff" } }}
+            />
+            <Typography sx={{ fontSize: 13, color: "#ccc", mb: 2 }}>
+              By submitting this form and signing up for texts, you consent to receive marketing text messages (e.g. promos, cart reminders) from Brookstone at the number provided, including messages sent by autodialer. Consent is not a condition of purchase. Msg &amp; data rates may apply. Msg frequency varies. Unsubscribe at any time by replying STOP or clicking the unsubscribe link (where available). <a href="#" style={{ color: "#fff", textDecoration: "underline" }}>Privacy Policy</a>.<br />
+              <br />
+              This information will never be shared with a third party.
+            </Typography>
+            <Button
+              variant="outlined"
+              sx={{
+                borderColor: "#fff",
+                color: "#fff",
+                borderRadius: 20,
+                px: 5,
+                py: 1,
+                fontWeight: 500,
+                fontSize: 16,
+                mt: 1,
+                mb: 3,
+                '&:hover': { borderColor: "#fff", background: "#222" }
+              }}
+              fullWidth
+            >
+              Submit
+            </Button>
           </Box>
         </Box>
+        {/* Bottom bar */}
         <Box sx={{
-          maxWidth: 1400,
-          mx: "auto",
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: 2,
+          width: '100%',
+          display: 'flex',
+          flexDirection: { xs: 'column', md: 'row' },
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          mt: 4,
           pt: 2,
-          pb: 2
+          borderTop: "1px solid #333"
         }}>
-          <Box sx={paymentIconsBoxSx}>
-            {[
-              { src: VisaImg, alt: "Visa" },
-              { src: BankTransfertImg, alt: "Bank Transfert" },
-              { src: AirtelImg, alt: "Airtel Money" },
-              { src: ApplePayImg, alt: "Apple Pay" },
-              { src: PaypalImg, alt: "PayPal" },
-              { src: GooglePayImg, alt: "Google Pay" },
-              { src: MasterImg, alt: "Master" },
-              { src: MooveImg, alt: "Moove" },
-              { src: MpesaImg, alt: "Mpesa Money" },
-              { src: MtnImg, alt: "MTN Mobile Money" },
-              { src: OrangeImg, alt: "Orange Mobile Money" }
-            ].map((img) => (
-              <Box key={img.alt} sx={paymentIconSx}>
-                <img src={img.src} alt={img.alt} style={{ height: 28, width: "auto", display: "block" }} />
-              </Box>
-            ))}
-          </Box>
-          <Box sx={{ width: '100%', display: 'flex', flexDirection: 'row', alignItems: 'center', justifyContent: 'center', mt: 2, position: 'relative' }}>
-            <Typography component="p" sx={{ ...copyrightSx, m: 0, position: 'absolute', left: 0, right: 0, textAlign: 'center', width: '100%' }}>
-              {translate("copyright") || "All rights reserved."}
-            </Typography>
-            <Box sx={{ display: 'flex', gap: 3, position: 'absolute', right: 0 }}>
-              <Box component="a" href="#" sx={bottomLinkSx}>
-                {translate("footer_terms_of_service") || "Terms of Service"}
-              </Box>
-              <Box component="a" href="#" sx={bottomLinkSx}>
-                {translate("footer_privacy_policy") || "Privacy Policy"}
-              </Box>
-              <Box component="a" href="#" sx={bottomLinkSx}>
-                {translate("footer_cookie_policy") || "Cookie Policy"}
-              </Box>
-            </Box>
+          <Typography component="p" sx={{ ...copyrightSx, color: "#fff", fontSize: 14 }}>
+            © PemiMarket2025
+          </Typography>
+          <Box sx={{ display: 'flex', gap: 2, mt: { xs: 2, md: 0 } }}>
+            <IconButton component="a" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" sx={{ color: "#fff" }}>
+              <FacebookIcon />
+            </IconButton>
+            <IconButton component="a" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" sx={{ color: "#fff" }}>
+              <InstagramIcon />
+            </IconButton>
+            <IconButton component="a" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" sx={{ color: "#fff" }}>
+              <YouTubeIcon />
+            </IconButton>
+            <IconButton component="a" href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter" sx={{ color: "#fff" }}>
+              <TwitterIcon />
+            </IconButton>
+            <IconButton component="a" href="https://pinterest.com" target="_blank" rel="noopener" aria-label="Pinterest" sx={{ color: "#fff" }}>
+              <PinterestIcon />
+            </IconButton>
           </Box>
         </Box>
       </Box>

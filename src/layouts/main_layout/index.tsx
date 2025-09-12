@@ -1,10 +1,8 @@
 import Box from "@mui/material/Box"
-
 import Container from "@components/container"
 import BaseLayout from "@layouts/base_layout"
-
+import ScrollToTop from "@components/scroll_top" 
 import styles from "./styles"
-
 export default function MainLayout({
   children,
   HeaderComponent,
@@ -48,6 +46,7 @@ export default function MainLayout({
                 p: 0
               })}
             >
+              <ScrollToTop /> {/* Ajout ici */}
               <Container>{children}</Container>
             </Box>
             {FooterComponent ? <FooterComponent /> : <>No Footer</>}

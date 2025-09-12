@@ -13,8 +13,12 @@ const products = mockProducts.slice(0, 8).map((p) => ({
 const MostPopular: React.FC = () => {
   return (
     <Box sx={{ width: "100%", py: 4 }}>
-      <Typography variant="h5" align="center" fontWeight={500} letterSpacing={2} mb={4}>
-       PROMOTION
+    <Typography
+        variant="h4"
+        align="center"
+        sx={{ fontWeight: 700, mb: 3, letterSpacing: 1 }}
+      >
+               PROMOTION
       </Typography>
       <ProductCarousel products={products} />
     </Box>
@@ -22,3 +26,5 @@ const MostPopular: React.FC = () => {
 }
 
 export default MostPopular
+
+

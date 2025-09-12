@@ -1,5 +1,5 @@
 import React from "react"
-import { Autocomplete, TextField, InputAdornment } from "@mui/material"
+import { Autocomplete, TextField, InputAdornment, IconButton } from "@mui/material"
 import SearchIcon from "@mui/icons-material/Search"
 import useTranslate from "@hooks/use_translate"
 import type { SxProps } from "@mui/material"
@@ -9,13 +9,27 @@ type Props = {
   options: string[]
   placeholderKey?: string
   sx?: SxProps
+  iconOnly?: boolean
+  onIconClick?: () => void
+  onBlur?: () => void
 }
 export const SearchBar: React.FC<Props> = ({
   options,
   placeholderKey = "search_placeholder",
-  sx
+  sx,
+  iconOnly = false,
+  onIconClick,
+  onBlur,
 }) => {
   const { translate } = useTranslate()
+
+  if (iconOnly) {
+    return (
+      <IconButton onClick={onIconClick} sx={{ bgcolor: "#f2f2f2", borderRadius: 3 }}>
+        <SearchIcon sx={{ ...icon, fontSize: 28 }} />
+      </IconButton>
+    )
+  }
 
   // Filtre les propriétés valides pour sx
   const filterValidSxProps = (obj: any) => {
@@ -69,6 +83,7 @@ export const SearchBar: React.FC<Props> = ({
           size="small"
           sx={textField}
           placeholder={translate(placeholderKey)}
+          onBlur={onBlur}
           InputProps={{
             ...params.InputProps,
             type: "search",

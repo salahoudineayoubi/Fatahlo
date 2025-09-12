@@ -6,21 +6,27 @@ import MenuItem from "@mui/material/MenuItem"
 import Popover from "@mui/material/Popover"
 import React, { useState } from "react"
 
-import BritishFlag from "../../assets/svg_icons/flags/en"
-import FrenchFlag from "@assets/svg_icons/flags/fr"
-
 import useTranslate from "../../hooks/use_translate"
 import styles from "./styles"
+
+type LanguageKey = "en" | "fr" | "tr" | "ar" | "sw" | "sp" | "de" | "zh" | "jp"
+
+const LANGUAGES: { key: LanguageKey; label: string }[] = [
+  { key: "en", label: "English" },
+  { key: "fr", label: "Français" },
+  { key: "tr", label: "Türkçe" },
+  { key: "ar", label: "العربية" },
+  { key: "sw", label: "Swahili" },
+  { key: "sp", label: "Español" },
+  { key: "de", label: "Deutsch" },
+  { key: "zh", label: "中文" },
+  { key: "jp", label: "日本語" },
+]
 
 export default function LanguageSelector() {
   const { currentLanguage, changeLanguage } = useTranslate()
 
-  const selectedLangIcon =
-    currentLanguage === "en" ? (
-      <BritishFlag />
-    ) : (
-      <FrenchFlag />
-    )
+  const selectedLangLabel = LANGUAGES.find(l => l.key === currentLanguage)?.label || "Language"
 
   const [anchorEl, setAnchorEl] = useState<HTMLButtonElement | null>(null)
 
@@ -32,7 +38,7 @@ export default function LanguageSelector() {
     setAnchorEl(null)
   }
 
-  function handleClickOption(newKey: "en" | "fr") {
+  function handleClickOption(newKey: LanguageKey) {
     return () => {
       changeLanguage(newKey)
       handleClose()
@@ -46,7 +52,7 @@ export default function LanguageSelector() {
         onClick={handleClick}
         sx={styles.buttonContainer}
       >
-        {selectedLangIcon}
+        {selectedLangLabel}
         <KeyboardArrowDownOutlined color="disabled" fontSize="small" />
       </Button>
       <Popover
@@ -63,16 +69,11 @@ export default function LanguageSelector() {
         }}
       >
         <Card>
-          <MenuItem value={"en"} onClick={handleClickOption("en")}>
-            <Stack direction={"row"} gap={1}>
-              <BritishFlag /> English
-            </Stack>
-          </MenuItem>
-          <MenuItem value={"fr"} onClick={handleClickOption("fr")}>
-            <Stack direction={"row"} gap={1}>
-              <FrenchFlag /> Français
-            </Stack>
-          </MenuItem>
+          {LANGUAGES.map(lang => (
+            <MenuItem key={lang.key} value={lang.key} onClick={handleClickOption(lang.key)}>
+              {lang.label}
+            </MenuItem>
+          ))}
         </Card>
       </Popover>
     </>

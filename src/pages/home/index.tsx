@@ -3,39 +3,47 @@ import CategoriesPage from "./categories"
 import Promotion from  "./promotion"
 import MostPopular from "./most_popular"
 import HomeBanner from "./banner"
+import NewArrivals from "./new_arrivals"
 
 function Home() {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"))
   const isTablet = useMediaQuery(theme.breakpoints.between("sm", "lg"))
 
-  // Hauteur du banner fixe
   const bannerHeight = 70
 
   return (
     <Box
       component="main"
       sx={{
-        width: "100%",
+        width: "100%", 
+        minHeight: "100vh",
         mx: "auto",
-        px: isMobile ? 1 : isTablet ? 3 : 6,
-        pt: `${bannerHeight}px`, // padding-top pour le banner fixe
+        pt: `${bannerHeight}px`,
+        boxSizing: "border-box",
+        overflowX: "hidden",
+        overflowY: "auto",
+        bgcolor: "#fafbfc",
+        px: { xs: 1, sm: 3, md: 6 },
+        py: { xs: 1, sm: 2, md: 3 },
+        display: "flex",
+        flexDirection: "column",
       }}
     >
-      <Box sx={{ mb: 1 }}>
+      <Box width="100%">
         <HomeBanner />
-         <CategoriesPage />
       </Box>
-
-      {/* Sections rapprochées */}
-      <Box sx={{ mb: 1 }}>
-    
+      <Box width="100%" sx={{ mt: { xs: 1, sm: 2 } }}>
+        <CategoriesPage />
       </Box>
-      <Box sx={{ mb: 1 }}>
+      <Box width="100%" sx={{ mt: { xs: 2, sm: 3 } }}>
         <Promotion />
       </Box>
-      <Box sx={{ mb: 0 }}> {/* Dernière section pas besoin de marge */}
+      <Box width="100%" sx={{ mt: { xs: 2, sm: 3 } }}>
         <MostPopular />
+      </Box>
+      <Box width="100%" sx={{ mt: { xs: 2, sm: 3 } }}>
+        <NewArrivals />
       </Box>
     </Box>
   )

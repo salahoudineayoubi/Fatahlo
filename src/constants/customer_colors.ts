@@ -1,6 +1,6 @@
 // constants/colors.ts
 
-export const PRIMARY = "#FFD700"; 
+export const PRIMARY = "#ff8800"; 
 
 // Light mode
 export const LIGHT_MODE = {
@@ -9,12 +9,12 @@ export const LIGHT_MODE = {
   NAV_PANEL_BG: "#10223A", 
   FOOTER_BG: "#FFFFFF",
   LIGHT_BLUE: "#F1F7FE",
-  AUTH_PAGE_BG: "#FFFFFF",
-  BORDER_COLOR: "#F2F2F2",
+  AUTH_PAGE_BG: "#120101ff",
+  BORDER_COLOR: "#0b0202ff",
   INPUT_LABEL_BLUR: "#757575",
-  CHECKBOX_BORDER_COLOR: "#EDEDED",
-  RADIO_BG: "#F5F7F9",
-  CHECK_BG: "#F5F7F9",
+  CHECKBOX_BORDER_COLOR: "#0f0f0fff",
+  RADIO_BG: "#0f1010ff",
+  CHECK_BG: "#02060bff",
   TEXT_PRIMARY: "rgb(14, 13, 13)", // dark text
   TEXT_SECONDARY: "#555555",
   SURFACE: "#FFFFFF",

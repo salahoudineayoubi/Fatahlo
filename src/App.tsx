@@ -4,6 +4,7 @@ import { RouterProvider } from "react-router-dom"
 import { ToastContainer } from "react-toastify"
 
 import { AppContextProvider } from "./contexts/app_context"
+import { ShopProvider } from "./contexts/page_contexts/shop_context" // <-- Ajoute cet import
 import UnauthorizedPage from "@pages/unauthorized"
 
 import "react-toastify/dist/ReactToastify.css"
@@ -16,8 +17,10 @@ export default function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <AppContextProvider>
-        <UnauthorizedPage />
-        <RouterProvider router={router} />
+        <ShopProvider>
+          <UnauthorizedPage />
+          <RouterProvider router={router} />
+        </ShopProvider>
       </AppContextProvider>
       <ToastContainer />
     </ThemeProvider>

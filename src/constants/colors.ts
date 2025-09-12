@@ -1,4 +1,4 @@
-export const PRIMARY = "#FFD700"
+export const PRIMARY = "#222"
 export const MAIN_PAGE_BG = "#F1F1F1"
 export const HEADER_BG = "#FFF"
 export const LIGHT_BLUE = "#F1F7FE"

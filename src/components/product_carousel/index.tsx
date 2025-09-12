@@ -4,8 +4,8 @@ import {
   useMediaQuery,
   useTheme,
   Typography,
-  Stack,
 } from "@mui/material"
+import { Link } from "react-router-dom" // Ajout
 
 type Product = {
   id: number
@@ -20,11 +20,6 @@ interface ProductCarouselProps {
 
 const ProductCarousel: React.FC<ProductCarouselProps> = ({ products }) => {
   const theme = useTheme()
-  const isXs = useMediaQuery(theme.breakpoints.down("sm"))
-  const isMd = useMediaQuery(theme.breakpoints.between("sm", "md"))
-
-  // nombre de colonnes responsive
-  const itemsPerRow = isXs ? 1 : isMd ? 2 : 5
 
   return (
     <Box
@@ -34,73 +29,89 @@ const ProductCarousel: React.FC<ProductCarouselProps> = ({ products }) => {
         py: 2,
       }}
     >
-      <Stack
-        direction="row"
-        spacing={4}
-        justifyContent="center"
-        alignItems="flex-start"
-        flexWrap="wrap"
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: {
+            xs: "1fr 1fr",
+            sm: "1fr 1fr 1fr",
+            md: "1fr 1fr 1fr 1fr",
+            lg: "repeat(5, 1fr)",
+          },
+          gap: { xs: 2, sm: 3, md: 4 },
+          justifyItems: "center",
+        }}
       >
         {products.slice(0, 8).map((product) => (
-          <Box
+          <Link
             key={product.id}
-            sx={{
-              width: isXs ? "90vw" : isMd ? 220 : 220,
-              maxWidth: 260,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              background: "none",
-              boxShadow: "none",
-              border: "none",
-              p: 0,
-              m: 0,
-              mb: 2,
-            }}
+            to={`/product/${product.id}`}
+            style={{ textDecoration: "none", color: "inherit", width: "100%" }}
           >
             <Box
-              component="img"
-              src={product.image}
-              alt={product.name}
               sx={{
-                width: "100%",
-                height: { xs: 190, md: 190 },
-                objectFit: "contain",
-                mb: 1.5,
-                background: "#fff",
-                borderRadius: 0,
+                width: { xs: "95%", sm: 180, md: 210, lg: 220 },
+                maxWidth: 260,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                background: "none",
                 boxShadow: "none",
-              }}
-            />
-            <Typography
-              variant="body1"
-              fontWeight={400}
-              align="center"
-              sx={{
-                mb: 0.5,
                 border: "none",
-                background: "none",
-                px: 0,
+                p: 0,
+                m: 0,
+                mb: 2,
+                cursor: "pointer",
+                transition: "box-shadow 0.2s",
+                "&:hover": {
+                  boxShadow: 3,
+                },
               }}
             >
-              {product.name}
-            </Typography>
-            <Typography
-              variant="body2"
-              color="text.primary"
-              align="center"
-              fontWeight={400}
-              sx={{
-                border: "none",
-                background: "none",
-                px: 0,
-              }}
-            >
-              {product.price}
-            </Typography>
-          </Box>
+              <Box
+                component="img"
+                src={product.image}
+                alt={product.name}
+                sx={{
+                  width: "100%",
+                  height: { xs: 160, sm: 180, md: 220 },
+                  objectFit: "cover",
+                  mb: 1.5,
+                  background: "#fff",
+                  borderRadius: 2,
+                  boxShadow: 1,
+                }}
+              />
+              <Typography
+                variant="body1"
+                fontWeight={400}
+                align="center"
+                sx={{
+                  mb: 0.5,
+                  border: "none",
+                  background: "none",
+                  px: 0,
+                }}
+              >
+                {product.name}
+              </Typography>
+              <Typography
+                variant="body2"
+                color="text.primary"
+                align="center"
+                fontWeight={400}
+                sx={{
+                  border: "none",
+                  background: "none",
+                  px: 0,
+                }}
+              >
+                {product.price}
+              </Typography>
+            </Box>
+          </Link>
         ))}
-      </Stack>
+      </Box>
     </Box>
   )
 }

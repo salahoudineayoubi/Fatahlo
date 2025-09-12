@@ -2,11 +2,13 @@ import React, { useState } from "react"
 import { Box, Typography, IconButton } from "@mui/material"
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew"
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos"
+import { Link } from "react-router-dom" // Ajout
 
 interface BannerItem {
   id: number
   image: string
   title: string
+  link: string // Ajout
 }
 
 interface BannerSliderProps {
@@ -28,7 +30,6 @@ const BannerSlider: React.FC<BannerSliderProps> = ({ banners }) => {
     )
   }
 
-  // auto slide toutes les 5 secondes
   React.useEffect(() => {
     const interval = setInterval(() => {
       handleNext()
@@ -37,49 +38,62 @@ const BannerSlider: React.FC<BannerSliderProps> = ({ banners }) => {
   }, [currentIndex])
 
   return (
-    <Box sx={{ position: "relative", width: "100%", height: "80vh", overflow: "hidden" }}>
+    <Box
+      sx={{
+        position: "relative",
+        width: "100%",
+        minHeight: { xs: 180, sm: 320, md: 420, lg: 500 },
+        height: { xs: 180, sm: 320, md: 420, lg: 500 },
+        overflow: "hidden",
+        mx: "auto",
+      }}
+    >
       {banners.map((banner, index) => (
-        <Box
+        <Link
+          to={banner.link}
           key={banner.id}
-          sx={{
+          style={{
             width: "100%",
-            height: "70%",
+            height: "100%",
             position: "absolute",
             top: 0,
             left: `${(index - currentIndex) * 100}%`,
-            transition: "left 0.8s ease-in-out",
-            backgroundImage: `url(${banner.image})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "100%",
-              height: "100%",
-              zIndex: 1,
-            },
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            transition: "left 0.8s cubic-bezier(0.4,0,0.2,1)",
+            display: "block",
+            textDecoration: "none",
           }}
         >
-          <Typography
-            variant="h2"
+          <Box
             sx={{
-              position: "relative",
-              zIndex: 2,
-              color: "#fff",
-              fontWeight: 900,
-              fontSize: { xs: "2rem", sm: "4rem", md: "5rem" },
-              textAlign: "center",
-              px: 2,
+              width: "100%",
+              height: "100%",
+              backgroundImage: `url(${banner.image})`,
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
             }}
           >
-            {banner.title}
-          </Typography>
-        </Box>
+            <Typography
+              variant="h2"
+              sx={{
+                position: "relative",
+                zIndex: 2,
+                color: "#fff",
+                fontWeight: 900,
+                fontSize: { xs: "1.3rem", sm: "2.2rem", md: "3rem", lg: "4rem" },
+                textAlign: "center",
+                px: 2,
+                textShadow: "0 2px 8px rgba(0,0,0,0.5)",
+                maxWidth: { xs: "90vw", sm: "70vw" },
+                lineHeight: 1.1,
+              }}
+            >
+              {banner.title}
+            </Typography>
+          </Box>
+        </Link>
       ))}
 
       {/* Boutons de navigation */}
@@ -92,6 +106,7 @@ const BannerSlider: React.FC<BannerSliderProps> = ({ banners }) => {
           transform: "translateY(-50%)",
           bgcolor: "rgba(255,255,255,0.7)",
           "&:hover": { bgcolor: "white" },
+          zIndex: 3,
         }}
       >
         <ArrowBackIosNewIcon />
@@ -105,6 +120,7 @@ const BannerSlider: React.FC<BannerSliderProps> = ({ banners }) => {
           transform: "translateY(-50%)",
           bgcolor: "rgba(255,255,255,0.7)",
           "&:hover": { bgcolor: "white" },
+          zIndex: 3,
         }}
       >
         <ArrowForwardIosIcon />

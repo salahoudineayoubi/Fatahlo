@@ -9,7 +9,7 @@ const Logo: React.FC<LogoProps> = ({ sx }) => {
   return (
     <Box sx={{ ...styles.logoContainer, ...sx }}>
       <Box component="span" sx={{ ...styles.logoImage, fontWeight: 'bold', fontSize: 24 }}>
-        Fatahlo
+   Logo
       </Box>
     </Box>
   )

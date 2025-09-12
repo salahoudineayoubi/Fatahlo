@@ -1,77 +1,67 @@
 import React from "react"
-import { Box, Typography, Stack } from "@mui/material"
+import { Box, Typography } from "@mui/material"
 
 type Category = {
   id: number
   name: string
   image: string
+  link: string
 }
 
-interface CategoryListProps {
+type Props = {
   categories: Category[]
 }
-
-const CategoryList: React.FC<CategoryListProps> = ({ categories }) => (
-  <Box sx={{ width: "100%", py: 4 }}>
-    <Stack
-      direction="row"
-      spacing={4}
-      justifyContent="center"
-      alignItems="flex-start"
-      flexWrap="wrap"
-    >
-      {categories.map((cat) => (
+const CategoryList: React.FC<Props> = ({ categories }) => (
+  <Box
+    sx={{
+      display: "grid",
+      gridTemplateColumns: {
+        xs: "1fr", // 1 colonne sur mobile
+        sm: "1fr 1fr 1fr", // 3 colonnes sur tablette
+        md: "1fr 1fr 1fr 1fr", // 4 colonnes sur desktop
+      },
+      gap: { xs: 3, md: 4 },
+      width: "100%",
+      justifyItems: "center",
+    }}
+  >
+    {categories.map((cat) => (
+      <Box
+        key={cat.id}
+        component="a"
+        href={cat.link}
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textDecoration: "none",
+          width: "100%",
+          maxWidth: { xs: 340, sm: 220, md: 240 }, // plus large sur mobile
+          minWidth: 0,
+        }}
+      >
         <Box
-          key={cat.id}
+          component="img"
+          src={cat.image}
+          alt={cat.name}
           sx={{
-            width: 200,
-            height: 200,
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            p: 2,
-            mb: 3,
-            borderRadius: 3,
-            background: "#fff",
-            boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
-            transition: "transform 0.3s ease, box-shadow 0.3s ease",
-            cursor: "pointer",
-            "&:hover": {
-              transform: "translateY(-8px)",
-              boxShadow: "0 8px 20px rgba(0,0,0,0.15)",
-            },
+            width: "100%",
+            height: { xs: 200, sm: 160, md: 200 }, // plus haut sur mobile
+            objectFit: "cover",
+            borderRadius: 2,
+            mb: 1,
+            boxShadow: 2,
+            transition: "height 0.2s",
           }}
+        />
+        <Typography
+          variant="subtitle1"
+          sx={{ fontWeight: 600, color: "text.primary", textAlign: "center" }}
         >
-          <Box
-            component="img"
-            src={cat.image}
-            alt={cat.name}
-            sx={{
-              width: 120,
-              height: 120,
-              objectFit: "contain",
-              mb: 2,
-              borderRadius: "50%",
-              boxShadow: "0 2px 8px rgba(0,0,0,0.1)",
-              transition: "transform 0.3s ease",
-              "&:hover": {
-                transform: "scale(1.1)",
-              },
-            }}
-          />
-          <Typography
-            variant="h6"
-            align="center"
-            sx={{
-              fontWeight: 600,
-            }}
-          >
-            {cat.name}
-          </Typography>
-        </Box>
-      ))}
-    </Stack>
+          {cat.name}
+        </Typography>
+      </Box>
+    ))}
   </Box>
 )
 

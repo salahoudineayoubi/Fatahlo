@@ -7,8 +7,13 @@ import useNetworkConnection from "../../../hooks/use_network_connection"
 import useTranslate from "../../../hooks/use_translate"
 import i18next from "../../../utils/localization"
 
+type LoginFormData = {
+  email: string
+  password: string
+}
+
 type LoginPageContextProps = {
-  onSubmit: (data: any) => Promise<void>
+  onSubmit: (data: LoginFormData) => Promise<void>
   loading: boolean
   translate: TFunction<"translation", undefined>
   data: {
@@ -24,7 +29,7 @@ const defaultValues: LoginPageContextProps = {
   data: []
 }
 
-const LoginPageContext = createContext(defaultValues)
+const LoginPageContext = createContext<LoginPageContextProps>(defaultValues)
 
 export function LoginPageContextProvider(props: {
   children: React.ReactNode | React.ReactNode[]
@@ -39,17 +44,24 @@ export function LoginPageContextProvider(props: {
     { label: "example@email.com", value: 1 }
   ])
 
-  async function onSubmit() {
+  async function onSubmit(form: LoginFormData) {
     if (!checkOnline(true)) {
       return
     }
     setLoading(true)
+    try {
+      // await api.login(form)
+      navigate("/account")
+    } catch (error) {
+      // handle error
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
     <LoginPageContext.Provider
       value={{
-        ...defaultValues,
         onSubmit,
         loading,
         translate,

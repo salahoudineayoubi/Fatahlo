@@ -5,7 +5,7 @@ export default function useTranslate() {
 
   const currentLanguage = i18n.language
 
-  function changeLanguage(newLang: "en" | "tr" | "fr" | "ar" |"sw") {
+  function changeLanguage(newLang: "en" | "tr" | "fr" | "ar" | "sw" | "sp" | "de" | "zh" | "jp") {
     i18n.changeLanguage(newLang)
   }
 

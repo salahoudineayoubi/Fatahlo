@@ -2,15 +2,15 @@ import React from "react";
 import { Box, useTheme } from '@mui/material';
 import { Outlet } from 'react-router-dom';
 import { mainContentStyles } from './styles';
-import CustomerNavbar from './sub_components/customer_navbar';
-import CustomerDrawer from './sub_components/customer_drawer'
+import CustomerNavbar from './sub_components/admin_navbar';
+import CustomerDrawer from './sub_components/admin_drawer'
 
-interface CustomerLayoutProps {
+interface AdminLayoutProps {
   sidebarOpen: boolean;
   onSidebarToggle: () => void;
 }
 
-const CustomerLayout = ({ sidebarOpen, onSidebarToggle }: CustomerLayoutProps) => {
+const AdminLayout = ({ sidebarOpen, onSidebarToggle }: AdminLayoutProps) => {
   const theme = useTheme();
 
   return (
@@ -62,4 +62,4 @@ const CustomerLayout = ({ sidebarOpen, onSidebarToggle }: CustomerLayoutProps) =
     </Box>
   );
 };
-export default CustomerLayout;
+export default AdminLayout;

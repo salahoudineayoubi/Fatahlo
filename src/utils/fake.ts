@@ -1,6 +1,5 @@
 import TshirtImg from "@assets/images/products/tshirt.png"
 import TshirtImg2 from "@assets/images/products/tshirt2.png"
-
 export const products = [
   {
     id: 1,
@@ -12,7 +11,9 @@ export const products = [
     price: 120,
     rating: 4.5,
     newArrival: true,
-    bestSeller: false
+    bestSeller: false,
+    sales: 120,
+    stock: 3 // 👈 Ajoute cette ligne
   },
   {
     id: 2,
@@ -24,7 +25,9 @@ export const products = [
     price: 60,
     rating: 4.0,
     newArrival: false,
-    bestSeller: true
+    bestSeller: true,
+    sales: 95,
+    stock: 12 // 👈
   },
   {
     id: 3,
@@ -36,7 +39,8 @@ export const products = [
     price: 90,
     rating: 3.8,
     newArrival: false,
-    bestSeller: false
+    bestSeller: false,
+    sales: 60
   },
   {
     id: 4,
@@ -48,7 +52,8 @@ export const products = [
     price: 70,
     rating: 4.2,
     newArrival: true,
-    bestSeller: false
+    bestSeller: false,
+    sales: 80
   },
   {
     id: 5,
@@ -60,7 +65,8 @@ export const products = [
     price: 130,
     rating: 4.7,
     newArrival: false,
-    bestSeller: true
+    bestSeller: true,
+    sales: 150
   },
   {
     id: 6,
@@ -72,7 +78,8 @@ export const products = [
     price: 55,
     rating: 3.9,
     newArrival: false,
-    bestSeller: false
+    bestSeller: false,
+    sales: 45
   },
   {
     id: 7,
@@ -84,7 +91,8 @@ export const products = [
     price: 110,
     rating: 4.1,
     newArrival: false,
-    bestSeller: false
+    bestSeller: false,
+    sales: 70
   },
   {
     id: 8,
@@ -96,7 +104,8 @@ export const products = [
     price: 65,
     rating: 4.3,
     newArrival: true,
-    bestSeller: false
+    bestSeller: false,
+    sales: 55
   },
   {
     id: 9,
@@ -108,7 +117,8 @@ export const products = [
     price: 30,
     rating: 4.0,
     newArrival: false,
-    bestSeller: false
+    bestSeller: false,
+    sales: 30
   },
   {
     id: 10,
@@ -120,7 +130,8 @@ export const products = [
     price: 35,
     rating: 4.2,
     newArrival: false,
-    bestSeller: true
+    bestSeller: true,
+    sales: 100
   },
   {
     id: 11,
@@ -132,7 +143,8 @@ export const products = [
     price: 28,
     rating: 3.7,
     newArrival: false,
-    bestSeller: false
+    bestSeller: false,
+    sales: 25
   },
   {
     id: 12,
@@ -144,7 +156,8 @@ export const products = [
     price: 40,
     rating: 4.4,
     newArrival: true,
-    bestSeller: false
+    bestSeller: false,
+    sales: 60
   },
   {
     id: 13,
@@ -156,7 +169,8 @@ export const products = [
     price: 150,
     rating: 4.8,
     newArrival: false,
-    bestSeller: true
+    bestSeller: true,
+    sales: 170
   },
   {
     id: 14,
@@ -168,7 +182,8 @@ export const products = [
     price: 75,
     rating: 4.1,
     newArrival: false,
-    bestSeller: false
+    bestSeller: false,
+    sales: 40
   },
   {
     id: 15,
@@ -180,7 +195,8 @@ export const products = [
     price: 95,
     rating: 4.0,
     newArrival: true,
-    bestSeller: false
+    bestSeller: false,
+    sales: 65
   },
   {
     id: 16,
@@ -192,7 +208,8 @@ export const products = [
     price: 68,
     rating: 3.8,
     newArrival: false,
-    bestSeller: false
+    bestSeller: false,
+    sales: 35
   },
   {
     id: 17,
@@ -204,7 +221,8 @@ export const products = [
     price: 140,
     rating: 4.6,
     newArrival: false,
-    bestSeller: true
+    bestSeller: true,
+    sales: 160
   },
   {
     id: 18,
@@ -216,7 +234,8 @@ export const products = [
     price: 80,
     rating: 4.3,
     newArrival: true,
-    bestSeller: false
+    bestSeller: false,
+    sales: 50
   },
   {
     id: 19,
@@ -228,7 +247,8 @@ export const products = [
     price: 38,
     rating: 4.2,
     newArrival: false,
-    bestSeller: false
+    bestSeller: false,
+    sales: 20
   },
   {
     id: 20,
@@ -240,7 +260,8 @@ export const products = [
     price: 45,
     rating: 4.5,
     newArrival: false,
-    bestSeller: true
+    bestSeller: true,
+    sales: 110
   }
 ]
 
@@ -463,5 +484,5 @@ export const commandesMock = [
       }
     ]
   }
-  // ...ajoute d'autres commandes mock ici si besoin...
+
 ];
