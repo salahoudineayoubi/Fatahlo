@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { Box, IconButton, Modal } from "@mui/material"
+import { Box, IconButton, Modal, useMediaQuery, useTheme } from "@mui/material"
 import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew"
 import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos"
 import CloseIcon from "@mui/icons-material/Close"
@@ -9,7 +9,6 @@ import { product } from "@utils/fake"
 import CartDrawer, { CartItem, InterestedProduct } from "./sub_components/cart_drawer"
 import ProductViewedToast from "./sub_components/product_vewed_toast"
 import RatingTabs from "../rating"
-
 const bundleOptions = [
   {
     id: 1,
@@ -128,7 +127,6 @@ const ImageModal = ({
     </Modal>
   )
 }
-
 const ProductPage: React.FC = () => {
   const [quantity, setQuantity] = useState(1)
   const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name || "")
@@ -139,6 +137,8 @@ const ProductPage: React.FC = () => {
   const [cartItems, setCartItems] = useState<CartItem[]>([])
   const [interestedProducts, setInterestedProducts] = useState<InterestedProduct[]>(interestedProductsMock)
   const [toastOpen, setToastOpen] = useState(false)
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"))
 
   // Ajoute le produit principal au panier
   const handleAddToCart = () => {
@@ -232,130 +232,142 @@ const ProductPage: React.FC = () => {
   }
 
   return (
-    <Box
-      sx={{
-        display: "grid",
-        gridTemplateColumns: { xs: "1fr", md: "1fr 1fr" },
-        gap: 4,
-        p: 0,
-      }}
-    >
-      {/* Colonne gauche : images */}
-      <Box sx={{ display: "flex", gap: 2, p: 0, width: "100%" }}>
-        {/* Miniatures */}
-        <Box sx={{ display: { xs: "none", md: "block" }, mr: 2 }}>
-          <ProductThumbnails
-            images={product.images}
-            selectedIndex={selectedImage}
-            onSelect={setSelectedImage}
-          />
-        </Box>
-        {/* Image principale (clic => modal) */}
-            <Box
+    <Box sx={{ minHeight: "100vh", width: "100vw", display: "flex", flexDirection: "column", bgcolor: "#fafbfc" }}>
+      <Box
+        sx={{
+          flex: 1,
+          width: "100%",
+          maxWidth: 1400,
+          mx: "auto",
+          pt: { xs: 2, md: 6 },
+          pb: 0,
+          px: { xs: 1, sm: 2, md: 4 },
+        }}
+      >
+        <Box
           sx={{
-            flex: 1,
-            minWidth: 0,
-            maxWidth: { xs: "100vw", md: 450 }, // Limite la largeur sur desktop
-            position: "relative",
-            p: 0,
+            display: "flex",
+            flexDirection: { xs: "column", md: "row" },
+            gap: 4,
+            alignItems: "flex-start",
+            width: "100%",
           }}
         >
-        <Box sx={{ cursor: "pointer", p: 0 }} onClick={() => setModalOpen(true)}>
-            <img
-              src={product.images[selectedImage].url}
-              alt={product.images[selectedImage].alt}
-              style={{
-                width: "100%",
-                maxWidth: 460, // Limite la largeur réelle de l'image
-                height: "auto",
-                borderRadius: 0,
-                boxShadow: "none",
-                display: "block",
-                margin: 0,
+          {/* Colonne gauche : images */}
+          <Box sx={{ flex: 1, display: "flex", gap: 2, p: 0, width: "100%" }}>
+            {/* Miniatures */}
+            <Box sx={{ display: { xs: "none", md: "block" }, mr: 2 }}>
+              <ProductThumbnails
+                images={product.images}
+                selectedIndex={selectedImage}
+                onSelect={setSelectedImage}
+              />
+            </Box>
+            {/* Image principale (clic => modal) */}
+            <Box
+              sx={{
+                flex: 1,
+                minWidth: 0,
+                maxWidth: { xs: "100vw", md: 450 },
+                position: "relative",
+                p: 0,
               }}
-            />
+            >
+              <Box sx={{ cursor: "pointer", p: 0 }} onClick={() => setModalOpen(true)}>
+                <img
+                  src={product.images[selectedImage].url}
+                  alt={product.images[selectedImage].alt}
+                  style={{
+                    width: "100%",
+                    maxWidth: 460,
+                    height: "auto",
+                    borderRadius: 0,
+                    boxShadow: "none",
+                    display: "block",
+                    margin: 0,
+                  }}
+                />
+              </Box>
+              {/* Slide boutons sous l'image sur mobile */}
+              <Box
+                sx={{
+                  display: { xs: "flex", md: "none" },
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  width: "100vw",
+                  position: "absolute",
+                  bottom: 8,
+                  left: 0,
+                  px: 2,
+                  zIndex: 10,
+                }}
+              >
+                <IconButton
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    handlePrevImage()
+                  }}
+                  sx={{
+                    width: 40,
+                    height: 4,
+                    bgcolor: "grey.400",
+                    borderRadius: 2,
+                    minWidth: 40,
+                    minHeight: 4,
+                    p: 0,
+                    "&:hover": { bgcolor: "grey.600" },
+                  }}
+                  aria-label="Previous image"
+                />
+                <IconButton
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    handleNextImage()
+                  }}
+                  sx={{
+                    width: 40,
+                    height: 4,
+                    bgcolor: "grey.400",
+                    borderRadius: 2,
+                    minWidth: 40,
+                    minHeight: 4,
+                    p: 0,
+                    "&:hover": { bgcolor: "grey.600" },
+                  }}
+                  aria-label="Next image"
+                />
+              </Box>
+            </Box>
           </Box>
-          {/* Slide boutons sous l'image sur mobile */}
-          <Box
-            sx={{
-              display: { xs: "flex", md: "none" },
-              justifyContent: "space-between",
-              alignItems: "center",
-              width: "100vw",
-              position: "absolute",
-              bottom: 8,
-              left: 0,
-              px: 2,
-              zIndex: 10,
-            }}
-          >
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation()
-                handlePrevImage()
-              }}
-              sx={{
-                width: 40,
-                height: 4,
-                bgcolor: "grey.400",
-                borderRadius: 2,
-                minWidth: 40,
-                minHeight: 4,
-                p: 0,
-                "&:hover": { bgcolor: "grey.600" },
-              }}
-              aria-label="Previous image"
-            />
-            <IconButton
-              onClick={(e) => {
-                e.stopPropagation()
-                handleNextImage()
-              }}
-              sx={{
-                width: 40,
-                height: 4,
-                bgcolor: "grey.400",
-                borderRadius: 2,
-                minWidth: 40,
-                minHeight: 4,
-                p: 0,
-                "&:hover": { bgcolor: "grey.600" },
-              }}
-              aria-label="Next image"
+          {/* Colonne droite : Add to cart */}
+          <Box sx={{ maxWidth: 500, p: 3, width: "100%" }}>
+            <AddToCartSection
+              bestseller
+              title={product.name}
+              brand="Osaki"
+              price={`$${product.price}`}
+              review={{ rating: product.rating, count: product.reviewCount }}
+              promo="Get up to $10 off this order with Checkmate."
+              promoLabel="BROOKSTONE EXCLUSIVE PROMO!"
+              colorLabel="Color"
+              color={selectedColor}
+              colorOptions={product.colors.map((c) => c.name)}
+              quantity={quantity}
+              onQuantityChange={setQuantity}
+              onAddToCart={handleAddToCart}
+              paymentInfo={`From $${(product.price / 24).toFixed(2)}/month, or 4 payments at 0% interest with Klarna`}
+              paymentDetails="Learn more"
+              bundleOptions={bundleOptions}
+              selectedBundleIds={selectedBundles}
+              onBundleChange={setSelectedBundles}
             />
           </Box>
         </Box>
+        {/* Tabs Description/Shipping/RecentlyViewed/Reviews */}
+        <Box sx={{ mt: 6, p: 3 }}>
+          <RatingTabs onAddToCart={handleAddToCartFromTab} />
+        </Box>
       </Box>
-
-      {/* Colonne droite : Add to cart */}
-      <Box sx={{ maxWidth: 500, p: 3 }}>
-        <AddToCartSection
-          bestseller
-          title={product.name}
-          brand="Osaki"
-          price={`$${product.price}`}
-          review={{ rating: product.rating, count: product.reviewCount }}
-          promo="Get up to $10 off this order with Checkmate."
-          promoLabel="BROOKSTONE EXCLUSIVE PROMO!"
-          colorLabel="Color"
-          color={selectedColor}
-          colorOptions={product.colors.map((c) => c.name)}
-          quantity={quantity}
-          onQuantityChange={setQuantity}
-          onAddToCart={handleAddToCart}
-          paymentInfo={`From $${(product.price / 24).toFixed(2)}/month, or 4 payments at 0% interest with Klarna`}
-          paymentDetails="Learn more"
-          bundleOptions={bundleOptions}
-          selectedBundleIds={selectedBundles}
-          onBundleChange={setSelectedBundles}
-        />
-      </Box>
-
-      {/* Tabs Description/Shipping/RecentlyViewed/Reviews */}
-      <Box sx={{ gridColumn: "1 / -1", mt: 6, p: 3 }}>
-        <RatingTabs onAddToCart={handleAddToCartFromTab} />
-      </Box>
-
       {/* Drawer Panier */}
       <CartDrawer
         open={drawerOpen}
@@ -367,14 +379,12 @@ const ProductPage: React.FC = () => {
         interestedProducts={interestedProducts}
         onAddInterestedProduct={handleAddToCartFromTab}
       />
-
       {/* Toast "déjà consulté ce produit" */}
       <ProductViewedToast
         productName={product.name}
         open={toastOpen}
         onClose={() => setToastOpen(false)}
       />
-
       {/* Modal plein écran avec navigation */}
       <ImageModal
         open={modalOpen}

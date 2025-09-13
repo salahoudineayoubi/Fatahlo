@@ -15,7 +15,7 @@ const CategoryPage = () => {
       >
         {category ? category.charAt(0).toUpperCase() + category.slice(1) : ""}
       </Typography>
-      {/* Affiche ici les produits ou le contenu de la catégorie */}
+    
     </Box>
   )
 }

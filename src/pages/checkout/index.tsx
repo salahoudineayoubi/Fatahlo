@@ -1,39 +1,38 @@
 import React from "react"
 import Informations from "./informations"
 import Summary from "./summary"
-import { Box, GridLegacy as Grid } from "@mui/material"
+import { Box, useMediaQuery, useTheme } from "@mui/material"
 
 function Checkout() {
+  const theme = useTheme()
+  const isMobile = useMediaQuery(theme.breakpoints.down("md"))
   return (
-    <Box sx={{ bgcolor: "#fff", minHeight: "100vh" }}>
+    <Box sx={{ bgcolor: "#fff", minHeight: "100vh", width: "100vw", display: "flex", flexDirection: "column" }}>
       <Box sx={{ py: 2, display: "flex", justifyContent: "center", alignItems: "center", bgcolor: "#fff", borderBottom: "1px solid #eee" }}>
         <Box>
           <span style={{ fontWeight: 700, fontSize: 22, letterSpacing: 1 }}>Logo</span>
         </Box>
       </Box>
-      <Grid
-        container
-        spacing={{ xs: 2, md: 4 }}
+      <Box
         sx={{
+          flex: 1,
           width: "100%",
           maxWidth: 1200,
           mx: "auto",
           py: { xs: 2, md: 4 },
           px: { xs: 1, sm: 2, md: 3 },
-          overflow: "visible"
+          display: "flex",
+          flexDirection: isMobile ? "column" : "row",
+          gap: { xs: 3, md: 4 },
         }}
       >
-        <Grid item xs={12} md={8} sx={{ minWidth: 0 }}>
-          <Box sx={{ minWidth: 0, width: 1 }}>
-            <Informations />
-          </Box>
-        </Grid>
-        <Grid item xs={12} md={4} sx={{ mt: { xs: 3, md: 0 }, minWidth: 0 }}>
-          <Box sx={{ minWidth: 0, width: 1 }}>
-            <Summary />
-          </Box>
-        </Grid>
-      </Grid>
+        <Box sx={{ flex: 2, minWidth: 0, width: "100%", mb: { xs: 3, md: 0 } }}>
+          <Informations />
+        </Box>
+        <Box sx={{ flex: 1, minWidth: 0, width: "100%" }}>
+          <Summary />
+        </Box>
+      </Box>
     </Box>
   )
 }

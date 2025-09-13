@@ -1,14 +1,23 @@
-import React from "react"
+import React, { useState } from "react"
+import { useNavigate } from "react-router-dom"
 import { Box, Typography, TextField, Button, Checkbox, FormControlLabel } from "@mui/material"
 import { useForm, Controller, SubmitHandler } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { createCustomerSchema } from "./validation"
-import { useSignupPageContext } from "@contexts/page_contexts/public/signup_page_context"
-import type { SignupFormData } from "@contexts/page_contexts/public/signup_page_context"
-
+import { signup } from "../../../../api/auth"
+interface SignupFormData {
+  firstName: string
+  lastName: string
+  email: string
+  password: string
+  newsletter: boolean
+}
 const CreateCustomer: React.FC = () => {
-  const { onSubmit, loading } = useSignupPageContext()
-  const { control, handleSubmit } = useForm<SignupFormData>({
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [success, setSuccess] = useState<string | null>(null)
+  const navigate = useNavigate()
+  const { control, handleSubmit, reset } = useForm<SignupFormData>({
     resolver: yupResolver(createCustomerSchema),
     defaultValues: {
       firstName: "",
@@ -18,11 +27,28 @@ const CreateCustomer: React.FC = () => {
       newsletter: true,
     },
   })
-
   const handleFormSubmit: SubmitHandler<SignupFormData> = async (data) => {
-    await onSubmit(data)
+    setLoading(true)
+    setError(null)
+    setSuccess(null)
+    try {
+      const res = await signup({
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        password: data.password,
+      })
+      localStorage.setItem("token", res.token)
+      localStorage.setItem("user", JSON.stringify(res.user))
+      setSuccess("Account created successfully!")
+      reset()
+      navigate("/")
+    } catch (err: any) {
+      setError(err?.response?.data?.error || "Signup failed")
+    } finally {
+      setLoading(false)
+    }
   }
-
   return (
     <Box sx={{ maxWidth: 600, mx: "auto" }}>
       <Typography variant="h4" sx={{ fontFamily: "Cormorant Garamond, serif", mb: 1 }}>
@@ -124,9 +150,14 @@ const CreateCustomer: React.FC = () => {
         >
           {loading ? "Submitting..." : "Submit"}
         </Button>
+        {error && (
+          <Typography color="error" sx={{ mt: 1, mb: 1, textAlign: "center" }}>{error}</Typography>
+        )}
+        {success && (
+          <Typography color="success.main" sx={{ mt: 1, mb: 1, textAlign: "center" }}>{success}</Typography>
+        )}
       </form>
     </Box>
   )
 }
-
 export default CreateCustomer

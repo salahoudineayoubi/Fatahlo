@@ -9,44 +9,27 @@ function Home() {
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"))
   const isTablet = useMediaQuery(theme.breakpoints.between("sm", "lg"))
-
   const bannerHeight = 70
-
   return (
-    <Box
-      component="main"
-      sx={{
-        width: "100%", 
-        minHeight: "100vh",
-        mx: "auto",
-        pt: `${bannerHeight}px`,
-        boxSizing: "border-box",
-        overflowX: "hidden",
-        overflowY: "auto",
-        bgcolor: "#fafbfc",
-        px: { xs: 1, sm: 3, md: 6 },
-        py: { xs: 1, sm: 2, md: 3 },
-        display: "flex",
-        flexDirection: "column",
-      }}
-    >
-      <Box width="100%">
-        <HomeBanner />
-      </Box>
-      <Box width="100%" sx={{ mt: { xs: 1, sm: 2 } }}>
-        <CategoriesPage />
-      </Box>
-      <Box width="100%" sx={{ mt: { xs: 2, sm: 3 } }}>
-        <Promotion />
-      </Box>
-      <Box width="100%" sx={{ mt: { xs: 2, sm: 3 } }}>
-        <MostPopular />
-      </Box>
-      <Box width="100%" sx={{ mt: { xs: 2, sm: 3 } }}>
-        <NewArrivals />
+    <Box sx={{ minHeight: "100vh", width: "100vw", display: "flex", flexDirection: "column", bgcolor: "#fafbfc" }}>
+      <Box sx={{ flex: 1, width: "100%", minWidth: 0, pt: `${bannerHeight}px`, pb: 0 }}>
+        <Box sx={{ mb: { xs: 3, md: 5 } }}>
+          <HomeBanner />
+        </Box>
+        <Box sx={{ mb: { xs: 3, md: 5 } }}>
+          <CategoriesPage />
+        </Box>
+        <Box sx={{ mb: { xs: 3, md: 5 } }}>
+          <Promotion />
+        </Box>
+        <Box sx={{ mb: { xs: 3, md: 5 } }}>
+          <MostPopular />
+        </Box>
+        <Box sx={{ mb: { xs: 3, md: 5 } }}>
+          <NewArrivals />
+        </Box>
       </Box>
     </Box>
   )
 }
-
 export default Home

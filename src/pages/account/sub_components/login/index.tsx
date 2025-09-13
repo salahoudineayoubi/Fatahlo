@@ -1,34 +1,61 @@
-import React, { useState } from "react"
+import React, { useState, useRef } from "react"
 import { Box, Typography, TextField, Button } from "@mui/material"
 import { useForm, Controller } from "react-hook-form"
 import { yupResolver } from "@hookform/resolvers/yup"
 import { loginSchema } from "./validation"
-import { useLoginPageContext } from "@contexts/page_contexts/public/login_page_context"
-
+import { login,recover } from "../../../../api/auth"
+import { useNavigate } from "react-router-dom"
 type LoginFormData = {
   email: string
   password: string
 }
-
 const Login: React.FC = () => {
-  const { onSubmit, loading } = useLoginPageContext()
+  const [loading, setLoading] = useState(false)
   const [recovery, setRecovery] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [success, setSuccess] = useState<string | null>(null)
+  const navigate = useNavigate()
+  const emailRef = useRef<HTMLInputElement>(null)
 
   const { control, handleSubmit, reset } = useForm<LoginFormData>({
     resolver: yupResolver(loginSchema),
     defaultValues: { email: "", password: "" },
   })
 
-  const handleFormSubmit = async (data: LoginFormData) => {
-    if (recovery) {
-      alert(`Recovery link sent to ${data.email}`)
+const handleFormSubmit = async (data: LoginFormData) => {
+  setError(null)
+  setSuccess(null)
+  if (recovery) {
+    setLoading(true)
+    try {
+      const response = await recover(data.email)
+      const msg = (response as { message?: string }).message
+      setSuccess(msg || `Recovery link sent to ${data.email}`)
       setRecovery(false)
       reset()
-    } else {
-      await onSubmit(data)
+      setTimeout(() => {
+        emailRef.current?.focus()
+      }, 0)
+    } catch (err: any) {
+      setError(err?.response?.data?.error || "Recovery failed")
+    } finally {
+      setLoading(false)
+    }
+  } else {
+    setLoading(true)
+    try {
+      const res = await login(data)
+      localStorage.setItem("token", res.token)
+      localStorage.setItem("user", JSON.stringify(res.user))
+      setSuccess("Login successful!")
+      navigate("/")
+    } catch (err: any) {
+      setError(err?.response?.data?.error || "Login failed")
+    } finally {
+      setLoading(false)
     }
   }
-
+}
   return (
     <Box sx={{ maxWidth: 600, mx: "auto" }}>
       <Typography variant="h4" sx={{ fontFamily: "Cormorant Garamond, serif", mb: 1 }}>
@@ -46,6 +73,7 @@ const Login: React.FC = () => {
           render={({ field, fieldState }) => (
             <TextField
               {...field}
+              inputRef={emailRef}
               label="Email"
               name="email"
               type="email"
@@ -101,12 +129,21 @@ const Login: React.FC = () => {
               ? "Send Recovery Link"
               : "Sign In"}
         </Button>
+        {error && (
+          <Typography color="error" sx={{ mt: 1, mb: 1, textAlign: "center" }}>{error}</Typography>
+        )}
+        {success && (
+          <Typography color="success.main" sx={{ mt: 1, mb: 1, textAlign: "center" }}>{success}</Typography>
+        )}
       </form>
       <Typography
         sx={{ mt: 1, cursor: "pointer", color: "primary.main" }}
         onClick={() => {
           setRecovery((v) => !v)
           reset()
+          setTimeout(() => {
+            emailRef.current?.focus()
+          }, 0)
         }}
       >
         {recovery ? "Back to login" : "Forgot your password?"}
@@ -114,5 +151,4 @@ const Login: React.FC = () => {
     </Box>
   )
 }
-
 export default Login

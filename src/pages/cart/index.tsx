@@ -11,17 +11,19 @@ const CartPage: React.FC = () => {
   // Ajoute ici la logique pour gérer les items du panier si besoin
 
   // Handler pour ouvrir le drawer depuis RecentlyViewed
-const handleAddToCart = (product: InterestedProduct, color: string) => {
-  setDrawerOpen(true)
-}
+  const handleAddToCart = (product: InterestedProduct, color: string) => {
+    setDrawerOpen(true)
+  }
 
   return (
-    <Box sx={{ bgcolor: "#f7f7f2", minHeight: "100vh", py: 4 }}>
-      <MyCart />
-      <Box sx={{ mt: 8 }}>
+    <Box sx={{ bgcolor: "#f7f7f2", minHeight: "100vh", width: "100vw", display: "flex", flexDirection: "column" }}>
+      <Box sx={{ mb: { xs: 6, md: 10 } }}>
+        <MyCart />
+      </Box>
+      <Box sx={{ mb: { xs: 6, md: 10 } }}>
         <YouMayAlsoLike />
       </Box>
-      <Box sx={{ mt: 8 }}>
+      <Box sx={{ mb: { xs: 6, md: 10 } }}>
         <RecentlyViewed onAddToCart={handleAddToCart} />
       </Box>
       <CartDrawer
