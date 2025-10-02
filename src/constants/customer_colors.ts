@@ -15,12 +15,12 @@ export const LIGHT_MODE = {
   CHECKBOX_BORDER_COLOR: "#0f0f0fff",
   RADIO_BG: "#0f1010ff",
   CHECK_BG: "#02060bff",
-  TEXT_PRIMARY: "rgb(14, 13, 13)", // dark text
+  TEXT_PRIMARY: "rgb(14, 13, 13)", 
   TEXT_SECONDARY: "#555555",
   SURFACE: "#FFFFFF",
 };
 
-// Dark mode
+
 export const DARK_MODE = {
   MAIN_PAGE_BG: "#1e1e1e",
   HEADER_BG: "#1E1E1E",

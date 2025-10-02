@@ -2,16 +2,34 @@ import React from "react"
 import Box from "@mui/material/Box"
 import type { SxProps } from "@mui/material"
 import styles from "./styles"
-type LogoProps = {
-  sx?: SxProps
-}
-const Logo: React.FC<LogoProps> = ({ sx }) => {
+
+const Logo: React.FC<{ sx?: SxProps }> = ({ sx }) => {
   return (
-    <Box sx={{ ...styles.logoContainer, ...sx }}>
-      <Box component="span" sx={{ ...styles.logoImage, fontWeight: 'bold', fontSize: 24 }}>
-   Logo
-      </Box>
+    <Box>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 600 150"
+        width="100%"
+        height="100%"
+        role="img"
+        aria-labelledby="title"
+      >
+        <title id="title">PemiMarket logo</title>
+
+        <text
+          x="0"
+          y="100"
+          fontFamily="Segoe UI, Roboto, Helvetica, Arial, sans-serif"
+          fontSize="90"
+          fontWeight="700"
+          fill="#0b7a74"
+        >
+          Pemi
+          <tspan fill="#12b886">Market</tspan>
+        </text>
+      </svg>
     </Box>
   )
 }
+
 export default Logo

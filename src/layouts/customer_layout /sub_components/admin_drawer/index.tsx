@@ -19,6 +19,7 @@ import LogoHeader from '../logo_header';
 import * as styles from './styles';
 import useTranslate from "@hooks/use_translate";
 import ListIcon from '@mui/icons-material/List';
+import CategoryIcon from '@mui/icons-material/Category'
 
 interface AdminDrawerProps {
   sidebarOpen: boolean;
@@ -28,10 +29,11 @@ interface SearchForm {
 }
 const menuItems = [
   { label: "Accueil", icon: <Home />, to: "/admin/home" },
-    { label: "Tableau de bord", icon: <AttachMoney />, to: "/admin/dashboard" },
+  { label: "Tableau de bord", icon: <AttachMoney />, to: "/admin/dashboard" },
   { label: "Commandes", icon: <Assignment />, to: "/admin/orders" },
   { label: "Produits", icon: <List />, to: "/admin/products" },
   { label: "Collections", icon: <ListIcon />, to: "/admin/collections" },
+  { label: "Catégories", icon: <CategoryIcon />, to: "/admin/categories" }, // <-- Ajoute cette ligne
   { label: "Stock", icon: <ListIcon />, to: "/admin/stock" },
   { label: "Bons de commande", icon: <ListIcon />, to: "/admin/purchase-orders" },
   { label: "Transferts", icon: <ListIcon />, to: "/admin/transfers" },
@@ -48,7 +50,7 @@ const menuItems = [
   { label: "Point de vente", icon: <Home />, to: "/admin/pos" },
   { divider: true },
   { label: "Ajouter", icon: <List />, to: "/admin/apps/add" },
-];
+]
 const DRAWER_WIDTH = 280;
 const AdminDrawer = ({ sidebarOpen }: AdminDrawerProps) => {
   const theme = useTheme();

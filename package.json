@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
+    "@apollo/client": "^3.8.5",
     "@craco/craco": "^7.1.0",
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.0",
@@ -25,6 +26,7 @@
     "date-fns": "^4.1.0",
     "draft-js": "^0.11.7",
     "embla-carousel-react": "^8.6.0",
+    "graphql": "^16.11.0",
     "i18next": "^25.0.2",
     "i18next-browser-languagedetector": "^8.1.0",
     "i18next-http-backend": "^3.0.2",
@@ -47,6 +49,7 @@
     "react-slick": "^0.30.3",
     "react-toastify": "^11.0.5",
     "react-world-flags": "^1.6.0",
+    "rxjs": "^7.8.2",
     "slick-carousel": "^1.8.1",
     "suneditor": "^2.47.7",
     "suneditor-react": "^3.6.1",

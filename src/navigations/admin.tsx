@@ -14,11 +14,13 @@ import ContactsPage from "@pages/admin/contacts";
 import CollectionPage from "@pages/admin/collections";
 import ProductsPage from "@pages/admin/products"
 import HomePageCollection from "@pages/admin/collections/home-page"
-import AddProductPage from "@pages/admin/products/new_product"
+import AddProductPage from "@pages/admin/products/add"
 import  UsersPage from "@pages/admin/users"
 import NewCollection from "@pages/admin/collections/new";
 import Dashboard from "@pages/admin/dashboard";
 import StockPage from "@pages/admin/stock";
+import AdminCategoriesPage from "@pages/admin/categories";
+import UpdateProductPage from "@pages/admin/products/update";
 const CustomerLayoutWrapper = () => {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const handleSidebarToggle = () => {
@@ -59,6 +61,14 @@ const AdminNavigation: RouteObject[] = [
         {
         path: "products",
         element: <ProductsPage/>,
+      },
+      {
+        path: "products/new_product",
+        element: <AddProductPage />,
+      },
+      {
+        path: "products/update",
+        element: <UpdateProductPage />,
       },
       {
         path: "payment",
@@ -105,6 +115,11 @@ const AdminNavigation: RouteObject[] = [
           {
             path: "stock",
             element: <StockPage />
+          },
+
+              {
+            path: "categories",
+            element: <AdminCategoriesPage />
           }
     ],
   },

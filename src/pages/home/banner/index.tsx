@@ -1,18 +1,21 @@
 import React from "react"
 import { Box } from "@mui/material"
 import BannerSlider from "@components/banners"
-import bannerFemme from "@assets/images/banners/homme.jpg"
-import bannerHomme from "@assets/images/banners/homme.jpg"
-import bannerEnfant from "@assets/images/banners/homme.jpg"
-import bannerCollection from "@assets/images/banners/homme.jpg"
+import { useQuery } from "@apollo/client"
+import { GET_COLLECTIONS } from "../../../api/apollo/endpoints/collections"
 
 const HomeBanner: React.FC = () => {
-  const banners = [
-    { id: 1, image: bannerFemme, title: "Collection Femme", link: "/categories/femmes" },
-    { id: 2, image: bannerHomme, title: "Collection Homme", link: "/categories/hommes" },
-    { id: 3, image: bannerEnfant, title: "Collection Enfant", link: "/categories/enfants" },
-    { id: 4, image: bannerCollection, title: "Nouvelle Collection 2025", link: "/products" },
-  ]
+  const { data, loading } = useQuery(GET_COLLECTIONS)
+
+  if (loading) return null
+
+  const banners = data?.collections?.map((col: any) => ({
+    id: col.id,
+    image: col.image,
+    title: col.name,
+    link: `/collections/${col.id}`,
+  })) || []
+
   return (
     <Box sx={{ width: "100%", mb: 2, overflow: "hidden" }}>
       <BannerSlider banners={banners} />

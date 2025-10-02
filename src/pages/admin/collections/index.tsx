@@ -6,7 +6,8 @@ import FilterListIcon from "@mui/icons-material/FilterList";
 import SyncIcon from "@mui/icons-material/Sync";
 import { useTheme } from "@mui/material";
 import useTranslate from "@hooks/use_translate";
-import { Link } from "react-router-dom"; // Utilise React Router DOM
+import { Link } from "react-router-dom"; 
+import { useShop } from "@contexts/page_contexts/shop_context"
 
 const collections = [
   {
@@ -17,11 +18,10 @@ const collections = [
     link: "/admin/collections/home-page"
   },
 ];
-
 export default function CollectionPage() {
   const t = useTranslate();
   const theme = useTheme();
-
+  const { collections } = useShop(); 
   return (
     <Box sx={{ bgcolor: theme.palette.background.default, minHeight: "100vh", p: { xs: 2, md: 4 } }}>
       <Paper sx={{ p: 2, mb: 3, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -68,38 +68,38 @@ export default function CollectionPage() {
               <TableCell>{t.translate("product_conditions", "Conditions de produit")}</TableCell>
             </TableRow>
           </TableHead>
-          <TableBody>
-            {collections.map((col) => (
-              <TableRow key={col.id} hover>
-                <TableCell padding="checkbox">
-                  <input type="checkbox" />
-                </TableCell>
-                <TableCell>
-                  <Box sx={{ display: "flex", alignItems: "center" }}>
-                    <Box sx={{
-                      width: 28, height: 28, bgcolor: theme.palette.grey[200], borderRadius: 1, display: "flex", alignItems: "center", justifyContent: "center", mr: 1
-                    }}>
-                      <img src="/icons/collection.svg" alt="" width={18} height={18} />
-                    </Box>
-                    <Typography
-                      component={Link}
-                      to={col.link}
-                      sx={{
-                        color: "primary.main",
-                        textDecoration: "none",
-                        fontWeight: 500,
-                        "&:hover": { textDecoration: "underline" }
-                      }}
-                    >
-                      {col.title}
-                    </Typography>
-                  </Box>
-                </TableCell>
-                <TableCell>{col.products}</TableCell>
-                <TableCell>{col.conditions || "-"}</TableCell>
-              </TableRow>
-            ))}
-          </TableBody>
+         <TableBody>
+  {collections.map((col) => (
+    <TableRow key={col.id} hover>
+      <TableCell padding="checkbox">
+        <input type="checkbox" />
+      </TableCell>
+      <TableCell>
+        <Box sx={{ display: "flex", alignItems: "center" }}>
+          <Box sx={{
+            width: 28, height: 28, bgcolor: theme.palette.grey[200], borderRadius: 1, display: "flex", alignItems: "center", justifyContent: "center", mr: 1
+          }}>
+            <img src="/icons/collection.svg" alt="" width={18} height={18} />
+          </Box>
+          <Typography
+            component={Link}
+            to={`/admin/collections/${col.id}`} // Utilise l'id pour le lien
+            sx={{
+              color: "primary.main",
+              textDecoration: "none",
+              fontWeight: 500,
+              "&:hover": { textDecoration: "underline" }
+            }}
+          >
+            {col.name} {/* Utilise name au lieu de title */}
+          </Typography>
+        </Box>
+      </TableCell>
+      <TableCell>{col.productIds.length}</TableCell> {/* Nombre de produits */}
+      <TableCell>-</TableCell> {/* Pas de conditions, donc "-" */}
+    </TableRow>
+  ))}
+</TableBody>
         </Table>
       </Paper>
     </Box>

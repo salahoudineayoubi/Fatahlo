@@ -1,7 +1,12 @@
 import React, { useRef } from "react";
 import { Box, Typography, Button } from "@mui/material";
 
-const ImageUpload: React.FC = () => {
+type ImageUploadProps = {
+  value: string | null
+  onChange: (image: string | null) => void
+}
+
+const ImageUpload: React.FC<ImageUploadProps> = ({ value, onChange }) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleButtonClick = () => {
@@ -10,7 +15,21 @@ const ImageUpload: React.FC = () => {
 
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault();
-    // Ici tu peux gérer le fichier déposé : e.dataTransfer.files[0]
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = ev => onChange(ev.target?.result as string);
+      reader.readAsDataURL(file);
+    }
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = ev => onChange(ev.target?.result as string);
+      reader.readAsDataURL(file);
+    }
   };
 
   return (
@@ -32,6 +51,11 @@ const ImageUpload: React.FC = () => {
           bgcolor: "background.paper",
         }}
       >
+        {value && (
+          <Box sx={{ mb: 2 }}>
+            <img src={value} alt="collection" style={{ maxWidth: 120, maxHeight: 120, borderRadius: 8 }} />
+          </Box>
+        )}
         <Button variant="outlined" size="small" onClick={handleButtonClick}>
           Ajouter une image
         </Button>
@@ -43,7 +67,7 @@ const ImageUpload: React.FC = () => {
           type="file"
           accept="image/*"
           hidden
-          // onChange={...} // Ajoute ta logique ici si besoin
+          onChange={handleFileChange}
         />
       </Box>
     </Box>

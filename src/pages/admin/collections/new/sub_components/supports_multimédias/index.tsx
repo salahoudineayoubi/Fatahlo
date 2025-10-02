@@ -1,11 +1,21 @@
 import React, { useRef } from "react";
 import { Box, Typography, Button } from "@mui/material";
 
-const SupportsMultimedias: React.FC = () => {
+type SupportsMultimediasProps = {
+  value: (string | File)[];
+  onChange: (files: (string | File)[]) => void;
+};
+
+const SupportsMultimedias: React.FC<SupportsMultimediasProps> = ({ value, onChange }) => {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleImportClick = () => {
     inputRef.current?.click();
+  };
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files ? Array.from(e.target.files) : [];
+    onChange([...value, ...files]);
   };
 
   return (
@@ -42,6 +52,8 @@ const SupportsMultimedias: React.FC = () => {
           type="file"
           accept="image/*,video/*,.glb,.gltf"
           hidden
+          multiple
+          onChange={handleFileChange}
         />
       </Box>
     </Box>

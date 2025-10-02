@@ -1,39 +1,40 @@
-import React, { useState } from "react";
-import { Box, Typography, Button, TextField, IconButton } from "@mui/material";
+import React from "react";
+import { Box, Typography, Button, TextField } from "@mui/material";
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 
-export default function Variantes() {
-  const [options, setOptions] = useState<any[]>([]);
-  const [editing, setEditing] = useState(false);
+type Variant = { name: string; value: string; editing?: boolean };
+type VariantesProps = {
+  value: Variant[];
+  onChange: (variants: Variant[]) => void;
+};
+
+const Variantes: React.FC<VariantesProps> = ({ value, onChange }) => {
+  const editing = value.some(opt => opt.editing);
 
   const handleAddOption = () => {
-    setOptions([...options, { name: '', value: '', editing: true }]);
-    setEditing(true);
+    onChange([...value, { name: '', value: '', editing: true }]);
   };
 
-  const handleChange = (idx: number, field: 'name' | 'value', value: string) => {
-    setOptions(options.map((opt, i) => i === idx ? { ...opt, [field]: value } : opt));
+  const handleChange = (idx: number, field: 'name' | 'value', fieldValue: string) => {
+    onChange(value.map((opt, i) => i === idx ? { ...opt, [field]: fieldValue } : opt));
   };
 
   const handleDone = (idx: number) => {
-    setOptions(options.map((opt, i) => i === idx ? { ...opt, editing: false } : opt));
-    setEditing(false);
+    onChange(value.map((opt, i) => i === idx ? { ...opt, editing: false } : opt));
   };
 
   const handleEdit = (idx: number) => {
-    setOptions(options.map((opt, i) => i === idx ? { ...opt, editing: true } : opt));
-    setEditing(true);
+    onChange(value.map((opt, i) => i === idx ? { ...opt, editing: true } : opt));
   };
 
   const handleRemove = (idx: number) => {
-    setOptions(options.filter((_, i) => i !== idx));
-    setEditing(false);
+    onChange(value.filter((_, i) => i !== idx));
   };
 
   return (
     <Box sx={{ bgcolor: 'background.paper', borderRadius: 3, p: 2, maxWidth: 700, mx: 'auto', mt: 2, boxShadow: 0, border: '1px solid', borderColor: 'divider' }}>
       <Typography fontWeight={600} mb={2}>Variantes</Typography>
-      {options.length === 0 ? (
+      {value.length === 0 ? (
         <Button
           startIcon={<AddCircleOutlineIcon />}
           variant="text"
@@ -44,7 +45,7 @@ export default function Variantes() {
         </Button>
       ) : (
         <>
-          {options.map((opt, idx) => (
+          {value.map((opt, idx) => (
             <Box key={idx} sx={{ border: '1px solid', borderColor: 'divider', borderRadius: 2, p: 2, mb: 2 }}>
               <Typography fontWeight={500} mb={1}>Nom de l’option</Typography>
               <TextField
@@ -91,4 +92,6 @@ export default function Variantes() {
       )}
     </Box>
   );
-}
+};
+
+export default Variantes;

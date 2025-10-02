@@ -17,7 +17,7 @@ const contentAreaContainer: SxProps = {
 const mainContent: SxProps = {
   flexGrow: 1,
   width: "100%",
-  overflow: "auto",
+  overflow: "unset",
   px: 0,
   py: 0
 }

@@ -1,7 +1,7 @@
 import React from "react"
 import { Box, Typography, useMediaQuery, useTheme } from "@mui/material"
-import Login from "./sub_components/login"
-import CreateCustomer from "./sub_components/create_customer"
+// import Login from "./sub_components/login"
+// import CreateCustomer from "./sub_components/create_customer"
 
 const AccountPage: React.FC = () => {
   const theme = useTheme()
@@ -49,10 +49,10 @@ const AccountPage: React.FC = () => {
           }}
         >
           <Box sx={{ flex: 1, minWidth: 320 }}>
-            <Login />
+            {/* <Login /> */}
           </Box>
           <Box sx={{ flex: 1, minWidth: 320 }}>
-            <CreateCustomer />
+            {/* <CreateCustomer /> */}
           </Box>
         </Box>
       </Box>

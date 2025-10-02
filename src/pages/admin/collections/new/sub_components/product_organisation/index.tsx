@@ -1,22 +1,33 @@
-import React, { useState } from "react";
+import React from "react";
 import { Box, Typography, TextField, InputAdornment, IconButton, Checkbox, List, ListItem, ListItemIcon, ListItemText, Paper } from "@mui/material";
 import HelpOutlineIcon from '@mui/icons-material/HelpOutline';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 import SearchIcon from '@mui/icons-material/Search';
 
-export default function ProductOrganisation() {
-  const [type, setType] = useState("");
-  const [supplier, setSupplier] = useState("");
-  const [collections, setCollections] = useState<string[]>([]);
-  const [collectionsSearch, setCollectionsSearch] = useState("");
-  const [collectionsOpen, setCollectionsOpen] = useState(false);
-  const [tags, setTags] = useState("");
-  const collectionsList = ["Home page"];
+type ProductOrganisationValue = {
+  type: string;
+  supplier: string;
+  collections: string[];
+  tags: string;
+};
+
+type ProductOrganisationProps = {
+  value: ProductOrganisationValue;
+  collectionsList: string[];
+  onChange: (value: ProductOrganisationValue) => void;
+};
+
+const ProductOrganisation: React.FC<ProductOrganisationProps> = ({ value, collectionsList, onChange }) => {
+  const [collectionsSearch, setCollectionsSearch] = React.useState("");
+  const [collectionsOpen, setCollectionsOpen] = React.useState(false);
 
   const handleCollectionToggle = (name: string) => {
-    setCollections(collections.includes(name)
-      ? collections.filter(c => c !== name)
-      : [...collections, name]);
+    onChange({
+      ...value,
+      collections: value.collections.includes(name)
+        ? value.collections.filter(c => c !== name)
+        : [...value.collections, name]
+    });
   };
 
   return (
@@ -31,16 +42,16 @@ export default function ProductOrganisation() {
       <TextField
         fullWidth
         size="small"
-        value={type}
-        onChange={e => setType(e.target.value)}
+        value={value.type}
+        onChange={e => onChange({ ...value, type: e.target.value })}
         sx={{ mb: 2 }}
       />
       <Typography fontWeight={500} mb={0.5}>Fournisseur</Typography>
       <TextField
         fullWidth
         size="small"
-        value={supplier}
-        onChange={e => setSupplier(e.target.value)}
+        value={value.supplier}
+        onChange={e => onChange({ ...value, supplier: e.target.value })}
         sx={{ mb: 2 }}
       />
       <Typography fontWeight={500} mb={0.5}>Collections</Typography>
@@ -73,7 +84,7 @@ export default function ProductOrganisation() {
               {collectionsList.filter(c => c.toLowerCase().includes(collectionsSearch.toLowerCase())).map(name => (
                 <ListItem key={name} component="button" onClick={() => handleCollectionToggle(name)} sx={{ py: 1 }}>
                   <ListItemIcon sx={{ minWidth: 32 }}>
-                    <Checkbox edge="start" checked={collections.includes(name)} tabIndex={-1} disableRipple />
+                    <Checkbox edge="start" checked={value.collections.includes(name)} tabIndex={-1} disableRipple />
                   </ListItemIcon>
                   <ListItemText primary={name} primaryTypographyProps={{ fontSize: 15 }} />
                 </ListItem>
@@ -86,9 +97,11 @@ export default function ProductOrganisation() {
       <TextField
         fullWidth
         size="small"
-        value={tags}
-        onChange={e => setTags(e.target.value)}
+        value={value.tags}
+        onChange={e => onChange({ ...value, tags: e.target.value })}
       />
     </Box>
   );
-}
+};
+
+export default ProductOrganisation;
