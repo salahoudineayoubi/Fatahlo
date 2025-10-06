@@ -1,11 +1,17 @@
 import React from "react"
 import Box from "@mui/material/Box"
 import type { SxProps } from "@mui/material"
+import { useNavigate } from "react-router-dom"
 import styles from "./styles"
 
 const Logo: React.FC<{ sx?: SxProps }> = ({ sx }) => {
+  const navigate = useNavigate()
   return (
-    <Box>
+    <Box
+      sx={{ cursor: "pointer", ...sx }}
+      onClick={() => navigate("/")}
+      aria-label="Aller à l'accueil"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 600 150"
@@ -15,7 +21,6 @@ const Logo: React.FC<{ sx?: SxProps }> = ({ sx }) => {
         aria-labelledby="title"
       >
         <title id="title">PemiMarket logo</title>
-
         <text
           x="0"
           y="100"

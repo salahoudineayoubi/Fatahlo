@@ -13,9 +13,9 @@ function Home() {
   return (
     <Box sx={{ minHeight: "100vh", width: "100vw", display: "flex", flexDirection: "column", bgcolor: "#fafbfc" }}>
       <Box sx={{ flex: 1, width: "100%", minWidth: 0, pt: `${bannerHeight}px`, pb: 0 }}>
-        <Box sx={{ mb: { xs: 3, md: 5 } }}>
+        {/* <Box sx={{ mb: { xs: 3, md: 5 } }}>
           <HomeBanner />
-        </Box>
+        </Box> */}
         <Box sx={{ mb: { xs: 3, md: 5 } }}>
           <CategoriesPage />
         </Box>

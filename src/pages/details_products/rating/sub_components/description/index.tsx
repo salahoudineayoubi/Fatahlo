@@ -1,8 +1,18 @@
 import React from "react"
-const DescriptionTab: React.FC = () => (
-  <div>
-    <h3>Description</h3>
-    <p>Contenu de la description du produit.</p>
-  </div>
-)
-export default DescriptionTab
+import { Box, Typography } from "@mui/material"
+
+const ProductAdvancedDescription = ({ productPro, productProEn }: any) => {
+  if (!productPro && !productProEn) return null
+  return (
+    <Box sx={{ mb: 2 }}>
+      <Typography variant="subtitle2" fontWeight={600}>
+        Description avancée :
+      </Typography>
+      <Typography variant="body2" sx={{ whiteSpace: "pre-line" }}>
+        {productProEn || productPro}
+      </Typography>
+    </Box>
+  )
+}
+
+export default ProductAdvancedDescription

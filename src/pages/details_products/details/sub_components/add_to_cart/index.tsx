@@ -28,6 +28,7 @@ interface AddToCartSectionProps {
   colorOptions: string[]
   quantity: number
   onQuantityChange: (qty: number) => void
+  onColorChange?: (color: string) => void // <-- Ajoute cette prop
   onAddToCart: () => void
   paymentInfo?: string
   paymentDetails?: string
@@ -49,6 +50,7 @@ const AddToCartSection: React.FC<AddToCartSectionProps> = ({
   colorOptions,
   quantity,
   onQuantityChange,
+  onColorChange, // <-- Ajoute ici
   onAddToCart,
   paymentInfo,
   paymentDetails,
@@ -111,7 +113,11 @@ const AddToCartSection: React.FC<AddToCartSectionProps> = ({
       <Box sx={{ my: 2 }}>
         <FormControl fullWidth>
           <InputLabel>{colorLabel}</InputLabel>
-          <Select value={color} label={colorLabel}>
+          <Select
+            value={color}
+            label={colorLabel}
+            onChange={e => onColorChange && onColorChange(e.target.value)} // <-- Ajoute ceci
+          >
             {colorOptions.map((opt) => (
               <MenuItem key={opt} value={opt}>{opt}</MenuItem>
             ))}

@@ -1,9 +1,9 @@
 import React, { useState } from "react"
 import { Box, Tabs, Tab, useMediaQuery, useTheme } from "@mui/material"
+import { useParams } from "react-router-dom"
 import DescriptionTab from "./sub_components/description"
 import ShippingTab from "./sub_components/shipping"
 import RecentlyViewedTab from "./sub_components/recently_viewed"
-import ReviewsTab from "./sub_components/reviews"
 import CustomerReviewsTab from "./sub_components/customer_reviews"
 
 type RatingTabsProps = {
@@ -14,12 +14,10 @@ const RatingTabs: React.FC<RatingTabsProps> = ({ onAddToCart }) => {
   const [tab, setTab] = useState(0)
   const theme = useTheme()
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"))
+  const { id } = useParams<{ id: string }>()
 
   const tabList = [
-    { label: "Description", component: <DescriptionTab /> },
-    { label: "Shipping & Returns", component: <ShippingTab /> },
     { label: "Recently Viewed", component: <RecentlyViewedTab onAddToCart={onAddToCart} /> },
-    { label: "Reviews", component: <ReviewsTab /> },
     { label: "Customer Reviews", component: <CustomerReviewsTab /> },
   ]
 

@@ -36,7 +36,7 @@ const Banner: React.FC = () => {
   style={{
     width: '100%',
     height: '70px',
-    maxHeight: '15vw', // Limite la hauteur sur desktop
+    maxHeight: '15vw', 
     objectFit: 'cover',
     transition: 'opacity 0.5s'
   }}

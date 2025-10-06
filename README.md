@@ -311,3 +311,4 @@ Sécuriser les endpoints (auth, droits d’accès).
 Prévoir des tests unitaires pour chaque endpoint.
 Avec cette structure, ton front et ton back seront parfaitement synchronisés et prêts pour évoluer.
 Tu pourras brancher facilement le contexte React sur ces endpoints pour une gestion temps réel du stock, des produits et des collections.
+

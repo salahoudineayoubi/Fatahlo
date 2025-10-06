@@ -3,15 +3,12 @@ import ErrorPage from "../pages/error"
 import { MainPageContextProvider } from "../contexts/page_contexts/main/main_page_context"
 import MainLayout from "@layouts/main_layout"
 import Header from "@components/header"
-import DetailsProduct from "@pages/details_products"
 import Footer from "@components/footer"
 import Home from "@pages/home"
-import Checkout from "@pages/checkout"
-import CategoryPage from "@pages/category"
-import CategoriesPage from "@pages/home/categories" 
-import AllProductsPage from "@pages/all_products"
-import AccountPage from "@pages/account"
-import CartPage from "@pages/cart"
+import CJCategoriesPage from "@pages/home/categories"
+import CJCategoryDetailPage from "@pages/category"
+import AllProductsPage from "@pages/all_products" 
+import DetailsProduct from "@pages/details_products" 
 const mainNavigation: RouteObject[] = [
   {
     path: "/",
@@ -28,7 +25,35 @@ const mainNavigation: RouteObject[] = [
     errorElement: <ErrorPage />
   },
   {
-    path: "/products",
+    path: "/cj-categories",
+    element: (
+      <MainLayout
+        bgColor="secondary"
+        ContextProvider={MainPageContextProvider}
+        HeaderComponent={Header}
+        FooterComponent={Footer}
+      >
+        <CJCategoriesPage />
+      </MainLayout>
+    ),
+    errorElement: <ErrorPage />
+  },
+  {
+    path: "/cj-category/:id",
+    element: (
+      <MainLayout
+        bgColor="secondary"
+        ContextProvider={MainPageContextProvider}
+        HeaderComponent={Header}
+        FooterComponent={Footer}
+      >
+        <CJCategoryDetailPage />
+      </MainLayout>
+    ),
+    errorElement: <ErrorPage />
+  },
+  {
+    path: "/all-products",
     element: (
       <MainLayout
         bgColor="secondary"
@@ -41,65 +66,8 @@ const mainNavigation: RouteObject[] = [
     ),
     errorElement: <ErrorPage />
   },
-{
-  path: "/product/:id",
-  element: (
-    <MainLayout
-      bgColor="secondary"
-      ContextProvider={MainPageContextProvider}
-      HeaderComponent={Header}
-      FooterComponent={Footer}
-    >
-      <DetailsProduct />
-    </MainLayout>
-  ),
-  errorElement: <ErrorPage />
-},
-
-  {
-    path: "/checkout",
-    element: (
-      <MainLayout
-        bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
-      >
-        <Checkout />
-      </MainLayout>
-    ),
-    errorElement: <ErrorPage />
-  },
-
     {
-    path: "/cart",
-    element: (
-      <MainLayout
-        bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
-      >
-        <CartPage />
-      </MainLayout>
-    ),
-    errorElement: <ErrorPage />
-  },
-
-
-  {
-    path: "/account",
-    element: (
-      <MainLayout
-        bgColor="secondary"
-          FooterComponent={Footer}
-        ContextProvider={MainPageContextProvider}
-      >
-        <AccountPage />
-      </MainLayout>
-    ),
-    errorElement: <ErrorPage />
-  },
-  
-
-  {
-    path: "/categories",
+    path: "/details-products/details/:id", 
     element: (
       <MainLayout
         bgColor="secondary"
@@ -107,21 +75,7 @@ const mainNavigation: RouteObject[] = [
         HeaderComponent={Header}
         FooterComponent={Footer}
       >
-        <CategoriesPage />
-      </MainLayout>
-    ),
-    errorElement: <ErrorPage />
-  },
-  {
-    path: "/categories/:category",
-    element: (
-      <MainLayout
-        bgColor="secondary"
-        ContextProvider={MainPageContextProvider}
-        HeaderComponent={Header}
-        FooterComponent={Footer}
-      >
-        <CategoryPage />
+        <DetailsProduct />
       </MainLayout>
     ),
     errorElement: <ErrorPage />

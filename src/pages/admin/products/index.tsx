@@ -1,72 +1,103 @@
 import React from "react";
 import { Box, Button, Typography, useTheme } from "@mui/material";
-import AddIcon from '@mui/icons-material/Add';
-import DownloadIcon from '@mui/icons-material/Download';
-import EditIcon from '@mui/icons-material/Edit';
-import DeleteIcon from '@mui/icons-material/Delete';
-import { Link } from "react-router-dom";
-import { useQuery, useMutation } from "@apollo/client";
-import { GET_PRODUCTS, DELETE_PRODUCT } from "../../../api/apollo/endpoints/products";
+import AddIcon from "@mui/icons-material/Add";
+import DownloadIcon from "@mui/icons-material/Download";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { useQuery } from "@apollo/client";
+import { GET_CJ_MY_PRODUCTS } from "../../../api/apollo/endpoints/cj/products";
+import { useNavigate } from "react-router-dom"; // ✅ pour redirection sourcing
 
 export default function ProductsPage() {
   const theme = useTheme();
-  const { data, loading, error } = useQuery(GET_PRODUCTS);
-  const [deleteProduct, { loading: deleting }] = useMutation(DELETE_PRODUCT, {
-    refetchQueries: [{ query: GET_PRODUCTS }],
-  });
+  const navigate = useNavigate();
 
-  const handleDelete = async (id: string) => {
-    if (window.confirm("Supprimer ce produit ?")) {
-      await deleteProduct({ variables: { id } });
-    }
-  };
+  // Récupération des produits CJ importés
+  const { data, loading, error } = useQuery(GET_CJ_MY_PRODUCTS, {
+    variables: { pageNumber: 1, pageSize: 20 },
+    fetchPolicy: "network-only",
+  });
 
   return (
     <Box sx={{ p: { xs: 2, sm: 6 } }}>
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap' }}>
+      {/* En-tête avec actions */}
+      <Box
+        sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+        }}
+      >
         <Box>
-          <Typography variant="h5" fontWeight={700} mb={1} color="text.primary">Ajouter vos produits</Typography>
-          <Typography mb={3} color="text.secondary">
-            Commencez par ajouter à votre boutique les produits que vos clients vont adorer.
+          <Typography variant="h5" fontWeight={700} mb={1} color="text.primary">
+            Importer des produits CJ
           </Typography>
-          <Box sx={{ display: 'flex', gap: 2 }}>
+          <Typography mb={3} color="text.secondary">
+            Importez des produits du catalogue CJ Dropshipping dans votre boutique.
+          </Typography>
+
+          {/* ✅ Boutons d’action */}
+          <Box sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
+            {/* Bouton existant */}
             <Button
-              component={Link}
-              to="/admin/products/new_product"
+              href="/admin/products/new_product"
               variant="contained"
               color="primary"
               startIcon={<AddIcon />}
               sx={{ boxShadow: 0 }}
             >
-              Ajouter un produit
+              Importer un produit CJ
             </Button>
+
+            {/* ✅ Nouveau bouton "Créer un sourcing" */}
             <Button
               variant="outlined"
-              color="primary"
-              startIcon={<DownloadIcon />}
+              color="secondary"
+              startIcon={<AddIcon />}
+              sx={{ boxShadow: 0 }}
+              onClick={() => navigate("/admin/sourcing/create")}
             >
-              Importer
+              Créer un sourcing
             </Button>
           </Box>
         </Box>
-        <Box sx={{ width: { xs: '100%', sm: 220 }, mt: { xs: 4, sm: 0 }, display: 'flex', justifyContent: { xs: 'center', sm: 'flex-end' }, bgcolor: 'background.paper', borderRadius: 2, p: 2, minHeight: 120 }}>
-          {/* Placez ici votre image SVG si besoin, en respectant le thème */}
+
+        {/* Espace image ou illustration */}
+        <Box
+          sx={{
+            width: { xs: "100%", sm: 220 },
+            mt: { xs: 4, sm: 0 },
+            display: "flex",
+            justifyContent: { xs: "center", sm: "flex-end" },
+            bgcolor: "background.paper",
+            borderRadius: 2,
+            p: 2,
+            minHeight: 120,
+          }}
+        >
+          {/* Placeholder illustration si besoin */}
         </Box>
       </Box>
-      {/* Liste des produits existants */}
+
+      {/* Liste des produits CJ importés */}
       <Box mt={6}>
         <Typography variant="h6" fontWeight={600} mb={2}>
-          Produits existants
+          Produits CJ importés
         </Typography>
+
         {loading && <Typography>Chargement...</Typography>}
         {error && <Typography color="error">{error.message}</Typography>}
+
         <Box sx={{ display: "flex", flexDirection: "column", gap: 2 }}>
-          {data?.products?.length === 0 && (
-            <Typography color="text.secondary">Aucun produit pour le moment.</Typography>
+          {data?.cjMyProducts?.content?.length === 0 && (
+            <Typography color="text.secondary">
+              Aucun produit CJ importé pour le moment.
+            </Typography>
           )}
-          {data?.products?.map((prod: any) => (
+
+          {data?.cjMyProducts?.content?.map((prod: any) => (
             <Box
-              key={prod._id}
+              key={prod.productId}
               sx={{
                 display: "flex",
                 alignItems: "center",
@@ -89,10 +120,10 @@ export default function ProductsPage() {
                   border: "1px solid #eee",
                 }}
               >
-                {prod.images && prod.images.length > 0 ? (
+                {prod.bigImage ? (
                   <img
-                    src={prod.images[0]}
-                    alt={prod.title}
+                    src={prod.bigImage}
+                    alt={prod.nameEn}
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                     loading="lazy"
                   />
@@ -100,39 +131,29 @@ export default function ProductsPage() {
                   <Box sx={{ width: "100%", height: "100%", bgcolor: "#eee" }} />
                 )}
               </Box>
+
               <Box sx={{ flex: 1 }}>
-                <Typography fontWeight={600}>{prod.title}</Typography>
+                <Typography fontWeight={600}>{prod.nameEn}</Typography>
                 <Typography variant="body2" color="text.secondary" noWrap>
-                  {prod.category}
+                  {prod.sku}
                 </Typography>
                 <Typography variant="body2" color="text.secondary" noWrap>
-                  {prod.price ? `${prod.price} €` : "—"}
+                  {prod.sellPrice ? `${prod.sellPrice} $` : "—"}
                 </Typography>
               </Box>
-              <Box sx={{ display: "flex", gap: 1 }}>
-                <Button
-                  component={Link}
-                  to={`/admin/products/update?id=${prod._id}`} // <-- redirige vers la page update
-                  variant="outlined"
-                  color="primary"
-                  size="small"
-                  startIcon={<EditIcon />}
-                  sx={{ minWidth: 0, px: 1.5 }}
-                >
-                  Modifier
-                </Button>
+
+              {/* Zone actions (future suppression, etc.) */}
+              {/* <Box sx={{ display: "flex", gap: 1 }}>
                 <Button
                   variant="outlined"
                   color="error"
                   size="small"
                   startIcon={<DeleteIcon />}
                   sx={{ minWidth: 0, px: 1.5 }}
-                  onClick={() => handleDelete(prod._id)}
-                  disabled={deleting}
                 >
                   Supprimer
                 </Button>
-              </Box>
+              </Box> */}
             </Box>
           ))}
         </Box>

@@ -10,12 +10,14 @@ interface ProductThumbnailsProps {
   images: Thumbnail[]
   selectedIndex: number
   onSelect: (index: number) => void
+  styles?: any
 }
 
 const ProductThumbnails: React.FC<ProductThumbnailsProps> = ({
   images,
   selectedIndex,
   onSelect,
+  styles,
 }) => {
   return (
     <>
@@ -36,11 +38,12 @@ const ProductThumbnails: React.FC<ProductThumbnailsProps> = ({
               p: 0,
               borderRadius: 2,
               overflow: "hidden",
-              border: selectedIndex === index ? "2px solid #4CAF50" : "2px solid transparent",
-              transition: "all 0.3s ease",
+              border: selectedIndex === index ? "2px solid #1976d2" : "2px solid transparent",
+              boxShadow: selectedIndex === index ? "0 0 0 2px #90caf9" : "none",
+              transition: "all 0.3s",
               "&:hover": {
-                borderColor: "#4CAF50",
-                transform: "scale(1.05)",
+                borderColor: "#1976d2",
+                transform: "scale(1.08)",
               },
             }}
           >
@@ -51,6 +54,7 @@ const ProductThumbnails: React.FC<ProductThumbnailsProps> = ({
                 width: 64,
                 height: 64,
                 objectFit: "cover",
+                borderRadius: 8,
               }}
             />
           </IconButton>
@@ -76,8 +80,9 @@ const ProductThumbnails: React.FC<ProductThumbnailsProps> = ({
               p: 0,
               borderRadius: 2,
               overflow: "hidden",
-              border: selectedIndex === index ? "2px solid #4CAF50" : "2px solid transparent",
-              transition: "all 0.3s ease",
+              border: selectedIndex === index ? "2px solid #1976d2" : "2px solid transparent",
+              boxShadow: selectedIndex === index ? "0 0 0 2px #90caf9" : "none",
+              transition: "all 0.3s",
             }}
           >
             <img
@@ -87,6 +92,7 @@ const ProductThumbnails: React.FC<ProductThumbnailsProps> = ({
                 width: 72,
                 height: 72,
                 objectFit: "cover",
+                borderRadius: 8,
               }}
             />
           </IconButton>

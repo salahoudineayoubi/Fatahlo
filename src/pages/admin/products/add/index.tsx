@@ -1,150 +1,201 @@
-import React, { useState } from "react"
-import { Box, Typography, Button, useTheme, Paper } from "@mui/material"
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
-import InfoProduct from "./sub_components/info_product"
-import Tarification from "./sub_components/tarification"
-import Stock from "./sub_components/stock"
-import Expedition from "./sub_components/expédition"
-import Variantes from "./sub_components/variant"
-import Apercu from "./sub_components/aperçu"
-import ProductOrganisation from "./sub_components/product_organisation"
-import ThemeModel from "./sub_components/modèle_de_thème"
-import { useShop } from "@contexts/page_contexts/shop_context"
-import { useMutation } from "@apollo/client"
-import { CREATE_PRODUCT } from "../../../../api/apollo/endpoints/products"
-import { uploadToCloudinary } from "../../../../utils/upload/cloudinary"
+import React, { useState } from "react";
+import {
+  Box,
+  Typography,
+  Button,
+  useTheme,
+  Paper,
+  CircularProgress,
+  TextField,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Avatar
+} from "@mui/material";
+import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
+import { useMutation, useQuery } from "@apollo/client";
+import { ADD_CJ_PRODUCT_TO_MY_PRODUCTS, GET_CJ_PRODUCTS } from "../../../../api/apollo/endpoints/cj/products";
+import { useNavigate } from "react-router-dom"; // ✅ pour rediriger vers /admin/sourcing/create
+
 export default function AddProductPage() {
-  const theme = useTheme()
-  const [saving, setSaving] = useState(false)
-  const [saved, setSaved] = useState(false)
-  const [form, setForm] = useState({
-    title: "",
-    description: "",
-    price: 0,
-    comparePrice: 0,
-    taxed: false,
-    cost: 0,
-    stock: { trackQty: false, qty: 0, allowOutOfStock: false, hasSku: false, sku: "" },
-    images: [],
-    category: "",
-    variants: [],
-    collections: [],
-    expedition: {
-      isPhysical: true,
-      weight: "",
-      weightUnit: "kg",
-      showCustoms: false,
-      country: null,
-      shCode: ""
-    },
-    apercu: {
-      title: "",
-      desc: "",
-      url: ""
-    },
-    productOrganisation: {
-      type: "",
-      supplier: "",
-      collections: [],
-      tags: ""
-    },
-    theme: "default"
-  })
-  const { setProducts } = useShop()
-  const [createProduct, { error }] = useMutation(CREATE_PRODUCT)
+  const theme = useTheme();
+  const navigate = useNavigate(); // ✅ hook de navigation
+  const [cjImporting, setCjImporting] = useState(false);
+  const [cjImported, setCjImported] = useState<string | null>(null);
+  const [cjError, setCjError] = useState<string | null>(null);
+  const [cjSearch, setCjSearch] = useState("");
+  const [cjPage, setCjPage] = useState(1);
+  const [addCJProduct] = useMutation(ADD_CJ_PRODUCT_TO_MY_PRODUCTS);
 
-  const handleChange = (field: string, value: any) => {
-    setForm((prev) => ({ ...prev, [field]: value }))
-  }
+  // Récupération des produits CJ
+  const { data: cjData, loading: cjLoading, refetch: refetchCJ } = useQuery(GET_CJ_PRODUCTS, {
+    variables: { pageNum: cjPage, pageSize: 10, productName: cjSearch || undefined },
+    fetchPolicy: "network-only",
+  });
 
-  const handleSave = async () => {
-    setSaving(true)
+  // Import produit CJ
+  const handleCJImport = async (productId: string) => {
+    setCjImporting(true);
+    setCjError(null);
+    setCjImported(null);
     try {
-      // Upload images to Cloudinary if needed
-      const uploadedImages = await Promise.all(
-        form.images.map(async (img) => {
-          if (typeof img === "string") return img
-          return await uploadToCloudinary(img)
-        })
-      )
-      const { data } = await createProduct({ variables: { ...form, images: uploadedImages } })
-      setProducts((prev: any[]) => [...prev, data.createProduct])
-      setSaved(true)
-    } catch (e) {
-      // Gère l'erreur si besoin
+      const { data } = await addCJProduct({ variables: { productId } });
+      if (data?.addCJProductToMyProducts?.success) {
+        setCjImported(productId);
+      } else {
+        setCjError(data?.addCJProductToMyProducts?.message || "Erreur lors de l'import");
+      }
+    } catch (e: any) {
+      setCjError(e.message);
     }
-    setSaving(false)
-  }
-
-  const handleCancel = () => {
-    // TODO: logique d'annulation (ex: navigation ou reset)
-  }
-  const collectionsList = ["Home page", "Soldes", "Nouveautés"]
+    setCjImporting(false);
+  };
 
   return (
-    <Box sx={{ p: { xs: 2, sm: 6 }, maxWidth: 900, mx: 'auto' }}>
-      <Box sx={{ bgcolor: theme.palette.background.paper, color: theme.palette.text.primary, p: 1, borderRadius: 2, display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3, border: '1px solid', borderColor: theme.palette.divider }}>
+    <Box sx={{ p: { xs: 2, sm: 6 }, maxWidth: 1100, mx: "auto" }}>
+      {/* En-tête informative */}
+      <Box
+        sx={{
+          bgcolor: theme.palette.background.paper,
+          color: theme.palette.text.primary,
+          p: 1,
+          borderRadius: 2,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          mb: 3,
+          border: "1px solid",
+          borderColor: theme.palette.divider,
+        }}
+      >
         <Box display="flex" alignItems="center" gap={1}>
           <InfoOutlinedIcon fontSize="small" />
-          <Typography fontSize={15}>{saved ? "Produit enregistré" : "Produit non enregistré"}</Typography>
-        </Box>
-        <Box display="flex" gap={1}>
-          <Button variant="text" sx={{ color: theme.palette.text.secondary, fontWeight: 500 }} onClick={handleCancel}>Annuler</Button>
-          <Button variant="contained" color="primary" disabled={saving} sx={{ fontWeight: 500 }} onClick={handleSave}>Enregistrer</Button>
+          <Typography fontSize={15}>
+            Importez vos produits CJ Dropshipping dans votre boutique
+          </Typography>
         </Box>
       </Box>
-      <Paper sx={{ p: 3 }}>
-        <Typography variant="h5" fontWeight={700} mb={3} color="text.primary">
-          Ajouter un produit
-        </Typography>
 
-        <InfoProduct
-          title={form.title}
-          description={form.description}
-          category={form.category}
-          images={form.images}
-          onChange={handleChange}
-        />
+      {/* Section import produit CJ */}
+      <Paper sx={{ p: 2, mb: 3, bgcolor: theme.palette.background.paper }}>
+        <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
+          <Typography variant="subtitle1" fontWeight={600}>
+            Catalogue CJ Dropshipping
+          </Typography>
 
-        <Tarification
-          price={form.price}
-          comparePrice={form.comparePrice}
-          taxed={form.taxed}
-          cost={form.cost}
-          onChange={handleChange}
-        />
-
-        <Stock
-          value={form.stock}
-          onChange={v => handleChange("stock", v)}
-        />
-
-        <Expedition
-          value={form.expedition}
-          onChange={v => handleChange("expedition", v)}
-        />
-        <Variantes
-          value={form.variants}
-          onChange={v => handleChange("variants", v)}
-        />
-        <Apercu
-          value={form.apercu}
-          onChange={v => handleChange("apercu", v)}
-        />
-        <ProductOrganisation
-          value={form.productOrganisation}
-          collectionsList={collectionsList}
-          onChange={v => handleChange("productOrganisation", v)}
-        />
-        <ThemeModel value={form.theme} onChange={v => handleChange("theme", v)} />
-        <Box display="flex" justifyContent="flex-end" mt={4}>
-          <Button variant="contained" color="primary" disabled={saving} sx={{ fontWeight: 500, minWidth: 140 }} onClick={handleSave}>
-            Enregistrer
+          {/* ✅ Bouton Sourcing */}
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={() => navigate("/admin/sourcing/create")}
+          >
+            + Créer un sourcing
           </Button>
         </Box>
-        {error && <Typography color="error" mt={2}>{error.message}</Typography>}
-        {saved && <Typography color="success.main" mt={2}>Produit enregistré avec succès !</Typography>}
+
+        {/* Barre de recherche */}
+        <Box display="flex" gap={2} alignItems="center" mb={2}>
+          <TextField
+            label="Recherche produit CJ"
+            size="small"
+            value={cjSearch}
+            onChange={(e) => setCjSearch(e.target.value)}
+            sx={{ width: 260 }}
+          />
+          <Button
+            variant="outlined"
+            onClick={() =>
+              refetchCJ({ pageNum: 1, pageSize: 10, productName: cjSearch || undefined })
+            }
+            disabled={cjLoading}
+          >
+            Rechercher
+          </Button>
+        </Box>
+
+        {/* Tableau des produits */}
+        <TableContainer component={Paper} sx={{ maxHeight: 350 }}>
+          <Table size="small" stickyHeader>
+            <TableHead>
+              <TableRow>
+                <TableCell>Image</TableCell>
+                <TableCell>Nom</TableCell>
+                <TableCell>Prix</TableCell>
+                <TableCell>Fournisseur</TableCell>
+                <TableCell>Action</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {cjLoading ? (
+                <TableRow>
+                  <TableCell colSpan={5} align="center">
+                    <CircularProgress size={22} />
+                  </TableCell>
+                </TableRow>
+              ) : cjData?.cjProducts?.list?.length > 0 ? (
+                cjData.cjProducts.list.map((prod: any) => (
+                  <TableRow key={prod.pid}>
+                    <TableCell>
+                      <Avatar
+                        variant="rounded"
+                        src={prod.productImage}
+                        alt={prod.productName}
+                        sx={{ width: 48, height: 48 }}
+                      />
+                    </TableCell>
+                    <TableCell>
+                      <Typography fontWeight={500}>
+                        {prod.productNameEn || prod.productName}
+                      </Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography>{prod.sellPrice} $</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Typography>{prod.supplierName}</Typography>
+                    </TableCell>
+                    <TableCell>
+                      <Button
+                        variant="contained"
+                        color="secondary"
+                        size="small"
+                        disabled={cjImporting}
+                        onClick={() => handleCJImport(prod.pid)}
+                      >
+                        {cjImporting && cjImported !== prod.pid ? (
+                          <CircularProgress size={16} color="inherit" />
+                        ) : (
+                          "Importer"
+                        )}
+                      </Button>
+                      {cjImported === prod.pid && (
+                        <Typography color="success.main" fontSize={13}>
+                          Importé !
+                        </Typography>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                ))
+              ) : (
+                <TableRow>
+                  <TableCell colSpan={5} align="center">
+                    Aucun produit trouvé.
+                  </TableCell>
+                </TableRow>
+              )}
+            </TableBody>
+          </Table>
+        </TableContainer>
+
+        {cjError && (
+          <Typography color="error" mt={2}>
+            {cjError}
+          </Typography>
+        )}
       </Paper>
     </Box>
-  )
+  );
 }

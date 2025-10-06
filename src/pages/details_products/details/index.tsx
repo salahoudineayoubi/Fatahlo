@@ -1,397 +1,251 @@
 import React, { useState } from "react"
-import { Box, IconButton, Modal, useMediaQuery, useTheme } from "@mui/material"
-import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew"
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos"
-import CloseIcon from "@mui/icons-material/Close"
+import { Box, Typography, Divider, Paper } from "@mui/material"
+import { useParams } from "react-router-dom"
+import { useQuery } from "@apollo/client"
+import { GET_CJ_PRODUCT_DETAIL, GET_CJ_PRODUCT_VARIANTS } from "../../../api/apollo/endpoints/cj/products"
+import LoadingScreen from "@components/loading_screen"
+import ProductGallery from "./sub_components/product_gallery"
+import ProductMainInfo from "./sub_components/product_main_infos"
+import ProductVariants from "./sub_components/product_variants"
 import AddToCartSection from "./sub_components/add_to_cart"
-import ProductThumbnails from "./sub_components/ product_thumbnails"
-import { product } from "@utils/fake"
+import ImageModal from "./sub_components/ image_modal"
 import CartDrawer, { CartItem, InterestedProduct } from "./sub_components/cart_drawer"
-import ProductViewedToast from "./sub_components/product_vewed_toast"
 import RatingTabs from "../rating"
-const bundleOptions = [
-  {
-    id: 1,
-    label: "Osaki Massage Chair Cleaner & Chair Cover Bundle",
-    price: "$69.99",
-    image: "/images/bundle/bundle1.png",
+const styles = {
+  root: {
+    p: { xs: 1, md: 4 },
+    maxWidth: 1400,
+    mx: "auto",
   },
-]
-
-const interestedProductsMock: InterestedProduct[] = [
-  {
-    id: "2",
-    name: "Osaki OP-4D Master Massage Chair",
-    image: "/images/products/chair1.jpg",
-    price: 13999,
-    colors: ["Black", "Brown"],
+  main: {
+    display: "flex",
+    flexDirection: { xs: "column", md: "row" },
+    gap: 6,
+    alignItems: "flex-start",
   },
-  {
-    id: "3",
-    name: "Osaki Sonno XT-1 GravZero Massage Recliner",
-    image: "/images/products/chair2.jpg",
-    price: 1699,
-    colors: ["Black"],
+  galleryBox: {
+    flex: "0 0 420px",
+    minWidth: 320,
+    maxWidth: 420,
+
+    p: 2,
+
   },
-]
+  infoBox: {
+    flex: 1,
 
-const ImageModal = ({
-  open,
-  onClose,
-  images,
-  selectedIndex,
-  setSelectedIndex,
-}: {
-  open: boolean
-  onClose: () => void
-  images: { url: string; alt: string }[]
-  selectedIndex: number
-  setSelectedIndex: (index: number) => void
-}) => {
-  const handlePrev = () => {
-    setSelectedIndex((selectedIndex - 1 + images.length) % images.length)
-  }
-  const handleNext = () => {
-    setSelectedIndex((selectedIndex + 1) % images.length)
-  }
+    p: 3,
 
-  return (
-    <Modal open={open} onClose={onClose}>
-      <Box
-        sx={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "90vw",
-          height: "100vh",
-          bgcolor: "rgba(0,0,0,0.9)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          // zIndex: 2000,
-        }}
-      >
-        {/* Close button */}
-        <IconButton
-          onClick={onClose}
-          sx={{
-            position: "absolute",
-            top: 24,
-            right: 24,
-            color: "#fff",
-            bgcolor: "rgba(0,0,0,0.5)",
-            "&:hover": { bgcolor: "rgba(0,0,0,0.7)" },
-            zIndex: 2100,
-          }}
-          aria-label="Close"
-        >
-          <CloseIcon fontSize="large" />
-        </IconButton>
-        {/* Previous */}
-        <IconButton
-          onClick={handlePrev}
-          sx={{
-            position: "absolute",
-            left: 24,
-            color: "#fff",
-            bgcolor: "rgba(0,0,0,0.5)",
-            "&:hover": { bgcolor: "rgba(0,0,0,0.7)" },
-          }}
-        >
-          <ArrowBackIosNewIcon fontSize="large" />
-        </IconButton>
-        {/* Image */}
-        <img
-          src={images[selectedIndex].url}
-          alt={images[selectedIndex].alt}
-          style={{
-            maxWidth: "90vw",
-            maxHeight: "90vh",
-            display: "block",
-          }}
-        />
-        {/* Next */}
-        <IconButton
-          onClick={handleNext}
-          sx={{
-            position: "absolute",
-            right: 24,
-            color: "#fff",
-            bgcolor: "rgba(0,0,0,0.5)",
-            "&:hover": { bgcolor: "rgba(0,0,0,0.7)" },
-          }}
-        >
-          <ArrowForwardIosIcon fontSize="large" />
-        </IconButton>
-      </Box>
-    </Modal>
-  )
+  },
+  sectionTitle: {
+    fontWeight: 700,
+    fontSize: 22,
+    mb: 2,
+    color: "#222",
+    letterSpacing: 0.2,
+  },
+  divider: { my: 2, borderColor: "#eee" },
+  characteristics: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: 4,
+    mt: 1,
+  },
+  characteristicBox: {
+    minWidth: 120,
+    mb: 1,
+  },
+  label: {
+    fontWeight: 600,
+    color: "#666",
+    fontSize: 15,
+  },
+  value: {
+    color: "#222",
+    fontSize: 15,
+  },
+  description: {
+    mb: 2,
+    color: "#444",
+    fontSize: 16,
+    lineHeight: 1.7,
+  },
 }
+
 const ProductPage: React.FC = () => {
+  const { id } = useParams<{ id: string }>()
+  const { data, loading, error } = useQuery(GET_CJ_PRODUCT_DETAIL, { variables: { pid: id } })
+  const { data: variantsData, loading: variantsLoading, error: variantsError } = useQuery(GET_CJ_PRODUCT_VARIANTS, { variables: { pid: id } })
+
+  const product = data?.cjProductDetail
+  const variants = variantsData?.cjProductVariants?.data || []
+
+  const [selectedVariantId, setSelectedVariantId] = useState<string | undefined>(undefined)
   const [quantity, setQuantity] = useState(1)
-  const [selectedColor, setSelectedColor] = useState(product.colors[0]?.name || "")
-  const [selectedBundles, setSelectedBundles] = useState<number[]>([])
-  const [selectedImage, setSelectedImage] = useState(0)
-  const [modalOpen, setModalOpen] = useState(false)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [cartItems, setCartItems] = useState<CartItem[]>([])
-  const [interestedProducts, setInterestedProducts] = useState<InterestedProduct[]>(interestedProductsMock)
-  const [toastOpen, setToastOpen] = useState(false)
-  const theme = useTheme()
-  const isMobile = useMediaQuery(theme.breakpoints.down("md"))
+  const [modalOpen, setModalOpen] = useState(false)
+  const [selectedImage, setSelectedImage] = useState(0)
 
-  // Ajoute le produit principal au panier
+  if (loading || variantsLoading) return <LoadingScreen loading={true}>{null}</LoadingScreen>
+  if (error || variantsError) return <Typography color="error">{error?.message || variantsError?.message}</Typography>
+  if (!product) return <Typography>Aucun produit trouvé.</Typography>
+
+  // Sélection de la variante courante
+  const selectedVariant = variants.find((v: any) => v.vid === selectedVariantId) || variants[0]
+
+  // Images à afficher
+  const images =
+    selectedVariant && selectedVariant.variantImage
+      ? [{ url: selectedVariant.variantImage, alt: selectedVariant.variantNameEn || selectedVariant.variantName || "" }]
+      : product?.productImage
+        ? [{ url: product.productImage, alt: product.productNameEn || product.productName || "" }]
+        : []
+
+  // Miniatures des variantes (pour la galerie)
+  const variantThumbnails = variants
+    .filter((v: any) => v.variantImage)
+    .map((v: any) => ({
+      url: v.variantImage,
+      alt: v.variantNameEn || v.variantName || "",
+      vid: v.vid,
+    }))
+
+  // Images pour la modal
+  const modalThumbnails = [
+    ...images,
+    ...variantThumbnails.filter(
+      (v: { url: string }) => !images.some((img) => img.url === v.url)
+    ),
+  ]
+
+  // Ajout au panier
   const handleAddToCart = () => {
-    setCartItems((prev) => {
-      const idx = prev.findIndex(
-        (item) => String(item.id) === String(product.id) && item.color === selectedColor
-      )
-      if (idx !== -1) {
-        setToastOpen(true)
-        const updated = [...prev]
-        updated[idx].quantity += quantity
-        return updated
-      }
-      return [
-        ...prev,
-        {
-          id: String(product.id),
-          name: product.name,
-          image: product.images[0].url,
-          price: product.price,
-          quantity,
-          color: selectedColor,
-          availableColors: product.colors.map((c) => c.name),
-        },
-      ]
-    })
+    setCartItems((prev) => [
+      ...prev,
+      {
+        id: String(product.pid),
+        name: product.productNameEn || product.productName,
+        image: selectedVariant?.variantImage || product.productImage,
+        price: selectedVariant?.variantSellPrice || product.sellPrice,
+        quantity,
+        color: selectedVariant?.variantNameEn || "",
+        availableColors: [],
+      },
+    ])
     setDrawerOpen(true)
   }
 
-  // Ajoute un produit "Recently Viewed" ou "Still Interested?" au panier
-  const handleAddToCartFromTab = (prod: InterestedProduct, color: string) => {
-    setCartItems((prev) => {
-      const idx = prev.findIndex(
-        (item) => String(item.id) === String(prod.id) && item.color === color
-      )
-      if (idx !== -1) {
-        setToastOpen(true)
-        const updated = [...prev]
-        updated[idx].quantity += 1
-        return updated
-      }
-      return [
-        ...prev,
-        {
-          id: String(prod.id),
-          name: prod.name,
-          image: prod.image,
-          price: prod.price,
-          quantity: 1,
-          color,
-          availableColors: prod.colors,
-        },
-      ]
-    })
-    setDrawerOpen(true)
-  }
-
-  // Change la quantité d'un produit dans le panier
-  const handleQuantityChange = (id: string, color: string | undefined, qty: number) => {
-    setCartItems((prev) =>
-      prev.map((item) =>
-        item.id === id && item.color === color
-          ? { ...item, quantity: Math.max(1, qty) }
-          : item
-      )
-    )
-  }
-
-  // Supprime un produit du panier
-  const handleRemove = (id: string, color: string | undefined) => {
-    setCartItems((prev) => prev.filter((item) => !(item.id === id && item.color === color)))
-  }
-
-  // Change la couleur d'un produit dans le panier
-  const handleColorChange = (id: string, oldColor: string | undefined, newColor: string) => {
-    setCartItems((prev) =>
-      prev.map((item) =>
-        item.id === id && item.color === oldColor
-          ? { ...item, color: newColor }
-          : item
-      )
-    )
-  }
-
-  // Slide handlers pour mobile
-  const handlePrevImage = () => {
-    setSelectedImage((prev) => (prev - 1 + product.images.length) % product.images.length)
-  }
-  const handleNextImage = () => {
-    setSelectedImage((prev) => (prev + 1) % product.images.length)
-  }
+  // Navigation images
+  const handlePrevImage = () => setSelectedImage((prev) => (prev - 1 + images.length) % images.length)
+  const handleNextImage = () => setSelectedImage((prev) => (prev + 1) % images.length)
 
   return (
-    <Box sx={{ minHeight: "100vh", width: "100vw", display: "flex", flexDirection: "column", bgcolor: "#fafbfc" }}>
-      <Box
-        sx={{
-          flex: 1,
-          width: "100%",
-          maxWidth: 1400,
-          mx: "auto",
-          pt: { xs: 2, md: 6 },
-          pb: 0,
-          px: { xs: 1, sm: 2, md: 4 },
-        }}
-      >
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: { xs: "column", md: "row" },
-            gap: 4,
-            alignItems: "flex-start",
-            width: "100%",
-          }}
-        >
-          {/* Colonne gauche : images */}
-          <Box sx={{ flex: 1, display: "flex", gap: 2, p: 0, width: "100%" }}>
-            {/* Miniatures */}
-            <Box sx={{ display: { xs: "none", md: "block" }, mr: 2 }}>
-              <ProductThumbnails
-                images={product.images}
-                selectedIndex={selectedImage}
-                onSelect={setSelectedImage}
-              />
-            </Box>
-            {/* Image principale (clic => modal) */}
-            <Box
-              sx={{
-                flex: 1,
-                minWidth: 0,
-                maxWidth: { xs: "100vw", md: 450 },
-                position: "relative",
-                p: 0,
-              }}
-            >
-              <Box sx={{ cursor: "pointer", p: 0 }} onClick={() => setModalOpen(true)}>
-                <img
-                  src={product.images[selectedImage].url}
-                  alt={product.images[selectedImage].alt}
-                  style={{
-                    width: "100%",
-                    maxWidth: 460,
-                    height: "auto",
-                    borderRadius: 0,
-                    boxShadow: "none",
-                    display: "block",
-                    margin: 0,
-                  }}
-                />
-              </Box>
-              {/* Slide boutons sous l'image sur mobile */}
-              <Box
-                sx={{
-                  display: { xs: "flex", md: "none" },
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  width: "100vw",
-                  position: "absolute",
-                  bottom: 8,
-                  left: 0,
-                  px: 2,
-                  zIndex: 10,
-                }}
-              >
-                <IconButton
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    handlePrevImage()
-                  }}
-                  sx={{
-                    width: 40,
-                    height: 4,
-                    bgcolor: "grey.400",
-                    borderRadius: 2,
-                    minWidth: 40,
-                    minHeight: 4,
-                    p: 0,
-                    "&:hover": { bgcolor: "grey.600" },
-                  }}
-                  aria-label="Previous image"
-                />
-                <IconButton
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    handleNextImage()
-                  }}
-                  sx={{
-                    width: 40,
-                    height: 4,
-                    bgcolor: "grey.400",
-                    borderRadius: 2,
-                    minWidth: 40,
-                    minHeight: 4,
-                    p: 0,
-                    "&:hover": { bgcolor: "grey.600" },
-                  }}
-                  aria-label="Next image"
-                />
-              </Box>
-            </Box>
-          </Box>
-          {/* Colonne droite : Add to cart */}
-          <Box sx={{ maxWidth: 500, p: 3, width: "100%" }}>
-            <AddToCartSection
-              bestseller
-              title={product.name}
-              brand="Osaki"
-              price={`$${product.price}`}
-              review={{ rating: product.rating, count: product.reviewCount }}
-              promo="Get up to $10 off this order with Checkmate."
-              promoLabel="BROOKSTONE EXCLUSIVE PROMO!"
-              colorLabel="Color"
-              color={selectedColor}
-              colorOptions={product.colors.map((c) => c.name)}
-              quantity={quantity}
-              onQuantityChange={setQuantity}
-              onAddToCart={handleAddToCart}
-              paymentInfo={`From $${(product.price / 24).toFixed(2)}/month, or 4 payments at 0% interest with Klarna`}
-              paymentDetails="Learn more"
-              bundleOptions={bundleOptions}
-              selectedBundleIds={selectedBundles}
-              onBundleChange={setSelectedBundles}
-            />
-          </Box>
+    <Box sx={styles.root}>
+      <Box sx={styles.main}>
+        {/* Galerie produit */}
+        <Box sx={styles.galleryBox}>
+          <ProductGallery
+            images={images}
+            variantThumbnails={variantThumbnails}
+            onVariantHover={vid => setSelectedVariantId(vid)}
+            selectedImage={selectedImage}
+            setSelectedImage={setSelectedImage}
+            onMainImageClick={() => setModalOpen(true)}
+            onPrevImage={handlePrevImage}
+            onNextImage={handleNextImage}
+            styles={styles}
+          />
         </Box>
-        {/* Tabs Description/Shipping/RecentlyViewed/Reviews */}
-        <Box sx={{ mt: 6, p: 3 }}>
-          <RatingTabs onAddToCart={handleAddToCartFromTab} />
+
+        {/* Infos principales et variantes */}
+        <Box sx={styles.infoBox}>
+          <ProductMainInfo product={product} styles={styles} />
+          <Divider sx={styles.divider} />
+          <ProductVariants
+            variants={variants}
+            selectedVariantId={selectedVariantId}
+            onSelect={setSelectedVariantId}
+            styles={styles}
+          />
+          <AddToCartSection
+            bestseller
+            title={product.productNameEn || product.productName}
+            brand={product.supplierName || ""}
+            price={`${selectedVariant?.variantSellPrice || product.sellPrice} $`}
+            review={{ rating: 0, count: 0 }}
+            promo=""
+            promoLabel=""
+            colorLabel="Variante"
+            color={selectedVariant?.variantNameEn || ""}
+            colorOptions={[]}
+            quantity={quantity}
+            onQuantityChange={setQuantity}
+            onColorChange={() => {}}
+            onAddToCart={handleAddToCart}
+            paymentInfo=""
+            paymentDetails=""
+            bundleOptions={[]}
+            selectedBundleIds={[]}
+            onBundleChange={() => {}}
+          />
         </Box>
       </Box>
-      {/* Drawer Panier */}
+
+      {/* Description, caractéristiques, etc. */}
+      <Box sx={{ mt: 4 }}>
+        <Divider sx={styles.divider} />
+        <Typography sx={styles.sectionTitle}>Description</Typography>
+        <Typography sx={styles.description}>{product.description}</Typography>
+        <Divider sx={styles.divider} />
+        <Typography sx={styles.sectionTitle}>Caractéristiques</Typography>
+        <Box sx={styles.characteristics}>
+          <Box sx={styles.characteristicBox}>
+            <Typography sx={styles.label}>Catégorie</Typography>
+            <Typography sx={styles.value}>{product.categoryName}</Typography>
+          </Box>
+          <Box sx={styles.characteristicBox}>
+            <Typography sx={styles.label}>Poids</Typography>
+            <Typography sx={styles.value}>{product.productWeight} {product.productUnit}</Typography>
+          </Box>
+          <Box sx={styles.characteristicBox}>
+            <Typography sx={styles.label}>Matériau</Typography>
+            <Typography sx={styles.value}>{product.materialNameEn || product.materialName}</Typography>
+          </Box>
+          <Box sx={styles.characteristicBox}>
+            <Typography sx={styles.label}>Packaging</Typography>
+            <Typography sx={styles.value}>{product.packingNameEn || product.packingName}</Typography>
+          </Box>
+          <Box sx={styles.characteristicBox}>
+            <Typography sx={styles.label}>Code douane</Typography>
+            <Typography sx={styles.value}>{product.entryCode}</Typography>
+          </Box>
+        </Box>
+      </Box>
+
+      {/* Avis / tabs */}
+      <Box sx={{ mt: 6 }}>
+        <RatingTabs onAddToCart={() => {}} />
+      </Box>
+
+      {/* Panier & modal images */}
       <CartDrawer
         open={drawerOpen}
         onClose={() => setDrawerOpen(false)}
         cartItems={cartItems}
-        onQuantityChange={handleQuantityChange}
-        onRemove={handleRemove}
-        onColorChange={handleColorChange}
-        interestedProducts={interestedProducts}
-        onAddInterestedProduct={handleAddToCartFromTab}
+        onQuantityChange={() => {}}
+        onRemove={() => {}}
+        onColorChange={() => {}}
+        interestedProducts={[]}
+        onAddInterestedProduct={() => {}}
       />
-      {/* Toast "déjà consulté ce produit" */}
-      <ProductViewedToast
-        productName={product.name}
-        open={toastOpen}
-        onClose={() => setToastOpen(false)}
-      />
-      {/* Modal plein écran avec navigation */}
       <ImageModal
         open={modalOpen}
         onClose={() => setModalOpen(false)}
-        images={product.images}
+        images={modalThumbnails}
         selectedIndex={selectedImage}
         setSelectedIndex={setSelectedImage}
+        styles={{ modalBox: { display: "flex", alignItems: "center", justifyContent: "center", height: "100vh" } }}
       />
     </Box>
   )

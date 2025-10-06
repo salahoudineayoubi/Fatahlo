@@ -7,7 +7,7 @@ import LanguageSelector from "@components/language_selector"
 import { HEADER_BG, PRIMARY } from "@constants/colors"
 import type { SxProps } from "@mui/material"
 import Logo from "@components/logo"
-import Banner from "./sub_components/banner"
+// import Banner from "./sub_components/banner"
 import SearchIcon from "@mui/icons-material/Search"
 
 const container: SxProps = {
@@ -25,7 +25,7 @@ export default function Header() {
 
   return (
     <>
-      <Banner />
+      {/* <Banner /> */}
       <Stack sx={container}>
         {isMobile ? (
           <Box
